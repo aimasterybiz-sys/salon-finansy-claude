@@ -1,0 +1,150 @@
+{
+  "_chto_eto": "Как операции из выписки банка раскладываются по статьям. Правило — регулярное выражение по тексту операции (без учёта регистра); срабатывает первое подходящее сверху вниз. gruppa — куда статья идёт в разбивке «из каждых 100 kr». Здесь только общие датские правила (налоги, банк, страховки, энергия, связь, зарплата). Названия своего арендодателя, поставщиков и бухгалтера добавляются через навык nastroyka-finansov — слово из текста операции дописывается в pravilo нужной статьи. Менять через навык nastroyka-finansov, перед правкой — копия kategorii.bak.json.",
+  "prihod": [
+    {
+      "id": "klienty",
+      "nazvanie": "Оплаты клиентов (карта, MobilePay)",
+      "pravilo": "^(overførsel|\\d{10,}|pa08r|shift4|mobilepay)"
+    },
+    {
+      "id": "vozvrat",
+      "nazvanie": "Возвраты переводов",
+      "pravilo": "returnering"
+    },
+    {
+      "id": "prochie_postupleniya",
+      "nazvanie": "Прочие поступления (субаренда, кресло, субсидия, счета)",
+      "pravilo": "."
+    }
+  ],
+  "rashod": [
+    {
+      "id": "bank",
+      "nazvanie": "Банк и госпошлины",
+      "gruppa": "prochie",
+      "pravilo": "overførselsservice",
+      "do_summy": 1000
+    },
+    {
+      "id": "zarplata",
+      "nazvanie": "Зарплата на руки",
+      "gruppa": "sotrudniki",
+      "pravilo": "overførselsservice|lønkonto|danløn|danlon|proløn|prolon|lønudbetaling|\\bløn\\b|salary|payroll"
+    },
+    {
+      "id": "a_skat",
+      "nazvanie": "A-skat и AM-bidrag сотрудников",
+      "gruppa": "sotrudniki",
+      "pravilo": "told og skat|a-skat|askat|am-bidrag|ambidrag"
+    },
+    {
+      "id": "feriepenge",
+      "nazvanie": "Отпускные (feriepenge)",
+      "gruppa": "sotrudniki",
+      "pravilo": "feriepenge"
+    },
+    {
+      "id": "atp",
+      "nazvanie": "ATP",
+      "gruppa": "sotrudniki",
+      "pravilo": "\\batp\\b",
+      "chastota": "kvartal"
+    },
+    {
+      "id": "arenda",
+      "nazvanie": "Аренда помещения",
+      "gruppa": "arenda",
+      "pravilo": "husleje|lokaleleje|leje af lokal"
+    },
+    {
+      "id": "moms",
+      "nazvanie": "Moms (НДС)",
+      "gruppa": "moms",
+      "pravilo": "moms|skattekontoen",
+      "chastota": "polgoda"
+    },
+    {
+      "id": "nalog_pribyl",
+      "nazvanie": "Налог на прибыль",
+      "gruppa": "nalog_pribyl",
+      "pravilo": "acontoskat|skattestyrelsen|selskabsskat",
+      "chastota": "dva_raza"
+    },
+    {
+      "id": "vladelcy",
+      "nazvanie": "Владельцам (дивиденды, холдинг)",
+      "gruppa": "vladelcy",
+      "pravilo": "holding|udbytte"
+    },
+    {
+      "id": "raskhodniki",
+      "nazvanie": "Расходники и товар",
+      "gruppa": "raskhodniki",
+      "pravilo": "frisør|dagrofa|rema|netto|lidl|føtex|bilka|salling|matas|kosmetik|cosmetic|temu|leverandør|grossist|engros"
+    },
+    {
+      "id": "elektro",
+      "nazvanie": "Электричество и отопление",
+      "gruppa": "prochie",
+      "pravilo": "andel energi|norlys(?! mobil)|ørsted|hofor|ewii"
+    },
+    {
+      "id": "svyaz",
+      "nazvanie": "Связь",
+      "gruppa": "prochie",
+      "pravilo": "norlys mobil|telia|telenor|3 danmark|yousee|tdc|yousee|lebara|oister|cbb"
+    },
+    {
+      "id": "strahovki",
+      "nazvanie": "Страховки",
+      "gruppa": "prochie",
+      "pravilo": "topdanmark|forsikring|tryg|codan"
+    },
+    {
+      "id": "soft",
+      "nazvanie": "Программы, сайт, реклама",
+      "gruppa": "prochie",
+      "pravilo": "e-conomic|e-con |hp ins|google|meta|facebook|apple|microsoft|wix|one\\.com|simply|vistaprint|planway|fresha|booksy|easytimebooking|admind|salonized|timely|bookingsystem|shopify|wix|one\\.com|simply\\.com|google|meta|facebook"
+    },
+    {
+      "id": "buhgalter",
+      "nazvanie": "Бухгалтер и консультанты",
+      "gruppa": "prochie",
+      "pravilo": "honorar|revision|revisor"
+    },
+    {
+      "id": "koda",
+      "nazvanie": "Музыка в салоне (KODA)",
+      "gruppa": "prochie",
+      "pravilo": "koda|gramex",
+      "chastota": "kvartal"
+    },
+    {
+      "id": "obuchenie",
+      "nazvanie": "Обучение",
+      "gruppa": "prochie",
+      "pravilo": "course|kursus|uddannelse"
+    },
+    {
+      "id": "bank",
+      "nazvanie": "Банк и госпошлины",
+      "gruppa": "prochie",
+      "pravilo": "erhvervsstyrelsen|gebyr|rente"
+    },
+    {
+      "id": "prochee",
+      "nazvanie": "Прочее",
+      "gruppa": "prochie",
+      "pravilo": "."
+    }
+  ],
+  "gruppy": {
+    "sotrudniki": "Сотрудникам (зарплата, налоги сотрудников, отпускные, ATP)",
+    "arenda": "Аренда",
+    "raskhodniki": "Расходники и товар",
+    "prochie": "Прочие расходы",
+    "nalog_pribyl": "Налог на прибыль",
+    "moms": "Moms к уплате",
+    "vladelcy": "Владельцам"
+  }
+}

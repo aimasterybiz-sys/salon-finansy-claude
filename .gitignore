@@ -1,11 +1,11 @@
 # Данные салона — никогда не в Git: имена и телефоны клиентов, банк, настройки
-dannye/
+/dannye/
 ISTOCHNIKI/zapisi/
 ISTOCHNIKI/bank/
 ISTOCHNIKI/dokumenty/*
 !ISTOCHNIKI/dokumenty/ЧИТАЙ-МЕНЯ.txt
 ISTOCHNIKI/*.csv
-nastrojki/
+/nastrojki/
 Входящие/*
 !Входящие/ЧТО-СЮДА-КЛАСТЬ.txt
 Отчёты/

@@ -1,0 +1,39 @@
+{
+  "_chto_eto": "Какие столбцы выгрузки программы записи клиентов что значат. Заполняет навык podklyuchit-zapisi: Codex смотрит выгрузку и вписывает сюда названия столбцов (как в шапке файла, регистр не важен; можно несколько — берётся первый непустой). Пока поля пустые, расчёт не знает, где дата, клиент и услуга.",
+  "programma": "",
+  "podklyucheno": "",
+  "zapisi": {
+    "_chto_eto": "Файл записей: одна строка — одна услуга одному клиенту. Обязательно: data, usluga и хотя бы одно из klient / telefon / imya.",
+    "stolbcy": {
+      "data": [],
+      "klient": [],
+      "imya": [],
+      "telefon": [],
+      "email": [],
+      "master": [],
+      "usluga": [],
+      "status": [],
+      "vremya": [],
+      "dlit": [],
+      "cena": []
+    },
+    "otmenennye_statusy": [],
+    "format_daty": "",
+    "dlitelnost_v": "minuty"
+  },
+  "kontakty": {
+    "_chto_eto": "Файл клиентов (если программа выгружает его отдельно): одна строка — один клиент. Если телефон и email есть прямо в записях — этот блок можно оставить пустым.",
+    "stolbcy": {
+      "klient": [],
+      "imya": [],
+      "telefon": [],
+      "email": [],
+      "sms": []
+    },
+    "sms_da": ["ja", "yes", "true", "1", "x"]
+  },
+  "_primer_admind": {
+    "zapisi": {"stolbcy": {"data": ["Date"], "klient": ["CustNo"], "imya": ["CustName"], "telefon": ["PhoneNo2", "PhoneNo1"], "master": ["EmpName"], "usluga": ["Description"], "status": ["Status"], "vremya": ["Time"], "dlit": ["Duration"]}, "dlitelnost_v": "sloty_admind"},
+    "kontakty": {"stolbcy": {"klient": ["No"], "imya": ["Name"], "telefon": ["PhoneNo2", "PhoneNo1"], "email": ["Email"], "sms": ["SMS"]}}
+  }
+}
