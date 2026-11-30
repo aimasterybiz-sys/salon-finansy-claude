@@ -1,0 +1,8 @@
+Сторонние компоненты табло
+
+Шрифты Manrope и Unbounded (tablo/static/fonts) — SIL Open Font License 1.1.
+  Manrope: Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
+  Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/w3f/unbounded)
+  Текст лицензии: https://openfontlicense.org/open-font-license-official-text/
+
+Фоновые фото (tablo/static/bg) и оформление «стекла» взяты из проекта «Кабинет директора».

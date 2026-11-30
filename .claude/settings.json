@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 raschet/raschet.py)",
+      "Bash(py -3 raschet\\raschet.py)",
+      "Bash(python3 raschet/vhodyashchie.py)",
+      "Bash(py -3 raschet\\vhodyashchie.py)",
+      "Bash(python3 raschet/proverka.py)",
+      "Bash(py -3 raschet\\proverka.py)",
+      "Bash(python3 raschet/excel.py)",
+      "Bash(py -3 raschet\\excel.py)",
+      "Bash(python3 --version)",
+      "Bash(py -3 --version)"
+    ]
+  }
+}

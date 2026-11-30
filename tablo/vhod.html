@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Табло салона · вход</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2354CDEE'/%3E%3Cpath d='M18 20h28v7H36v22h-8V27H18z' fill='%2305232D'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(static/fonts/unbounded-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(static/fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(static/fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(static/fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(static/fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(static/fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --bg:#0E0C0A; --bg-photo:url(static/bg/bg-dark.jpg); --veil:rgba(8,6,4,.52);
+  --glass:color-mix(in srgb, #0A0806 74%, transparent); --glass-line:rgba(255,255,255,.18); --glass-hi:rgba(255,255,255,.16);
+  --field:color-mix(in srgb, #0A0806 60%, transparent);
+  --ink:#F6F0E9; --ink-2:#D2C8BD; --accent:#54CDEE; --on-accent:#05232D; --link:#8FDDF0; --focus:#7FDCF4; --money:#F2B63B;
+  --bad:#FFC4C0; --bad-bg:color-mix(in srgb, #FF6B66 16%, #14110E); --bad-s:#FF6B66;
+  --display:"Unbounded",system-ui,sans-serif; --text:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#EFE8DE; --bg-photo:url(static/bg/bg-light.jpg); --veil:rgba(255,255,255,.30);
+    --glass:color-mix(in srgb, #FFFFFF 84%, transparent); --glass-line:rgba(255,255,255,.62); --glass-hi:rgba(255,255,255,.95);
+    --field:#FFFFFF; --ink:#2A2622; --ink-2:#453D35; --link:#08566F; --focus:#0F6A87; --money:#8A6212;
+    --bad:#6B201A; --bad-bg:color-mix(in srgb, #C7392F 12%, #FFFFFF); --bad-s:#C7392F;
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html::before{content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(var(--veil),var(--veil)), var(--bg-photo) center / cover no-repeat}
+body{margin:0; min-height:100vh; display:grid; place-items:center; padding:16px; color:var(--ink); font:400 16px/1.5 var(--text)}
+main{width:100%; max-width:440px; background:var(--glass); border:1px solid var(--glass-line); border-radius:30px; padding:32px 28px;
+  box-shadow:0 30px 64px -22px rgba(0,0,0,.6), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter:blur(20px) saturate(150%); backdrop-filter:blur(20px) saturate(150%)}
+.mark{display:flex; flex-direction:column; align-items:center; gap:12px; margin:0 0 22px}
+.logo{width:72px; height:72px; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:var(--on-accent); font:600 32px/1 var(--display); box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.mark-t{font:600 15px/1.2 var(--display); color:var(--ink)}
+h1{margin:0 0 12px; font:600 22px/1.25 var(--display)}
+p{margin:0 0 16px; color:var(--ink-2)}
+label{display:block; margin:0 0 6px; font-weight:600; font-size:15px}
+input{width:100%; min-height:46px; margin:0 0 16px; padding:0 16px; border:1px solid var(--glass-line); border-radius:14px; background:var(--field); color:var(--ink); font:400 16px var(--text)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.hint{font-size:14px; margin:-6px 0 16px}
+.btn{width:100%; min-height:46px; border:0; border-radius:999px; background:var(--accent); color:var(--on-accent); font:600 16px var(--text); cursor:pointer}
+.btn:disabled{opacity:.6; cursor:wait}
+.link{margin:18px 0 0; padding:0; border:0; background:none; color:var(--link); font:600 15px var(--text); text-decoration:underline; cursor:pointer}
+.err{margin:0 0 16px; padding:12px 14px; border-radius:14px; background:var(--bad-bg); color:var(--bad); border:1px solid var(--bad-s); font-size:15px}
+.err:empty{display:none}
+#f-parol,#f-vhod,#forgot{display:none}
+body[data-rezhim="parol"] #f-parol{display:block}
+body[data-rezhim="vhod"] #f-vhod{display:block}
+#forgot.open{display:block; margin-top:14px; font-size:15px}
+.srv{display:none}
+body[data-mesto="srv"] .srv{display:inline}
+body[data-mesto="srv"] .lok,body:not([data-mesto="srv"]) #kod-blok{display:none}
+body[data-mesto="srv"] #kod-blok{display:block}
+</style>
+</head>
+<body data-rezhim="@@РЕЖИМ@@" data-mesto="@@МЕСТО@@">
+<main>
+  <div class="mark"><span class="logo" aria-hidden="true">Т</span><span class="mark-t">Табло салона</span></div>
+  <form id="f-parol" autocomplete="off">
+    <h1>Придумайте пароль для табло</h1>
+    <p>На табло финансы салона и имена клиентов, поэтому оно закрыто паролем. <span class="lok">Пароль хранится только на этом компьютере и никуда не отправляется.</span><span class="srv">Сам пароль нигде не хранится, только его зашифрованный отпечаток.</span></p>
+    <div id="kod-blok"><label for="p0">Код установки</label>
+    <input id="p0" type="text" autocomplete="off" spellcheck="false">
+    <p class="hint">Одноразовый код, который вам прислали вместе с адресом табло.</p></div>
+    <label for="p1">Пароль</label>
+    <input id="p1" type="password" autocomplete="new-password" required>
+    <label for="p2">Пароль ещё раз</label>
+    <input id="p2" type="password" autocomplete="new-password" required>
+    <p class="hint">Минимум 6 знаков. Запишите пароль в надёжное место.</p>
+    <div class="err" id="e-parol" role="alert"></div>
+    <button class="btn" type="submit">Сохранить и открыть табло</button>
+  </form>
+  <form id="f-vhod">
+    <h1>Введите пароль</h1>
+    <p>Это пароль, который придумали при первом открытии табло.</p>
+    <label for="p3">Пароль</label>
+    <input id="p3" type="password" autocomplete="current-password" required>
+    <div class="err" id="e-vhod" role="alert"></div>
+    <button class="btn" type="submit">Войти</button>
+    <button class="link" type="button" id="forgot-btn" aria-expanded="false" aria-controls="forgot">Забыли пароль?</button>
+    <p id="forgot"><span class="lok">Откройте папку табло в Claude и напишите: «Сбрось пароль табло». Claude спросит, точно ли сбросить, и удалит пароль. Потом вы придумаете новый. Цифры останутся на месте.</span><span class="srv">Напишите Дмитрию: он сбросит пароль и пришлёт новый код установки. Цифры останутся на месте.</span></p>
+  </form>
+</main>
+<script>
+(function () {
+  function send(url, password, errBox, btn, kod) {
+    errBox.textContent = ''; btn.disabled = true;
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ 'parol': password, 'kod': kod || '' }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.ok) { location.reload(); return; }
+        btn.disabled = false;
+        errBox.textContent = x.status === 401 ? 'Пароль не подошёл. Попробуйте ещё раз.'
+          : x.status === 429 ? 'Слишком много попыток. Подождите минуту.'
+          : (x.j && x.j.beda) || 'Не получилось. Попробуйте ещё раз.';
+      }, function () { btn.disabled = false; errBox.textContent = 'Нет связи с табло. Проверьте, что окно «Запустить табло» открыто.'; });
+  }
+  document.getElementById('f-parol').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = document.getElementById('p1').value, b = document.getElementById('p2').value, box = document.getElementById('e-parol');
+    if (a.length < 6) { box.textContent = 'Пароль короче 6 знаков.'; return; }
+    if (a !== b) { box.textContent = 'Пароли не совпадают.'; return; }
+    send('api/parol', a, box, e.target.querySelector('.btn'), document.getElementById('p0').value.trim());
+  });
+  document.getElementById('f-vhod').addEventListener('submit', function (e) {
+    e.preventDefault();
+    send('api/vhod', document.getElementById('p3').value, document.getElementById('e-vhod'), e.target.querySelector('.btn'));
+  });
+  var fb = document.getElementById('forgot-btn');
+  fb.addEventListener('click', function () {
+    var open = document.getElementById('forgot').classList.toggle('open');
+    fb.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Данные салона — никогда не в Git: имена и телефоны клиентов, банк, настройки
+dannye/
+ISTOCHNIKI/zapisi/
+ISTOCHNIKI/bank/
+ISTOCHNIKI/dokumenty/*
+!ISTOCHNIKI/dokumenty/ЧИТАЙ-МЕНЯ.txt
+ISTOCHNIKI/*.csv
+nastrojki/
+Входящие/*
+!Входящие/ЧТО-СЮДА-КЛАСТЬ.txt
+Отчёты/
+_kopii/
+__pycache__/
+.DS_Store

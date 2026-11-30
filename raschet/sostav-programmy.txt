@@ -1,0 +1,16 @@
+VERSIYA.txt
+CLAUDE.md
+README.md
+LICENSES.txt
+Запустить табло.command
+Запустить табло.bat
+Входящие/ЧТО-СЮДА-КЛАСТЬ.txt
+raschet/
+tablo/
+.claude/agents/
+.claude/skills/
+.claude/settings.json
+УСТАНОВКА.md
+.gitignore
+ISTOCHNIKI/dokumenty/ЧИТАЙ-МЕНЯ.txt
+shablony/

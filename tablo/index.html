@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Табло салона · Финансы и клиенты</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2354CDEE'/%3E%3Cpath d='M18 20h28v7H36v22h-8V27H18z' fill='%2305232D'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+/* ── шрифты и фон: те же, что в «Кабинете директора» ── */
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(static/fonts/unbounded-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(static/fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(static/fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(static/fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(static/fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(static/fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+/* ── токены «стекла» (из glass.css кабинета) ── */
+:root{
+  --bg:#0E0C0A; --bg-photo:url(static/bg/bg-dark.jpg);
+  --veil-color:rgba(8,6,4,.52);
+  --card:#1B1713; --card-2:#26201A; --line:rgba(255,240,225,.13);
+  --glass:color-mix(in srgb, #0A0806 44%, transparent);
+  --glass-strong:color-mix(in srgb, #0A0806 64%, transparent);
+  --glass-pill:color-mix(in srgb, #0A0806 56%, transparent);
+  --glass-sheet:color-mix(in srgb, #0A0806 74%, transparent);
+  --glass-line:rgba(255,255,255,.18); --glass-hi:rgba(255,255,255,.16); --rim-lo:rgba(0,0,0,.30);
+  --glass-blur:20px; --glass-sat:150%; --glass-bright:1.04;
+  --shadow:0 30px 64px -22px rgba(0,0,0,.70); --scrim:rgba(6,4,2,.55);
+  --ink:#F6F0E9; --ink-2:#D2C8BD; --ink-3:#B8AEA2;
+  --accent:#54CDEE; --on-accent:#05232D; --link:#8FDDF0; --focus:#7FDCF4; --money:#F2B63B;
+  --ok:#9BDDB4; --warn:#FFC49C; --bad:#FFC4C0;
+  --ok-s:#45C474; --warn-s:#FF8A3D; --bad-s:#FF6B66;
+  --ok-bg:color-mix(in srgb, var(--ok-s) 16%, #14110E); --warn-bg:color-mix(in srgb, var(--warn-s) 16%, #14110E); --bad-bg:color-mix(in srgb, var(--bad-s) 16%, #14110E);
+  --r-plate:30px; --r-tile:24px; --r-md:12px; --gap:16px;
+  --display:"Unbounded",system-ui,sans-serif;
+  --text:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#EFE8DE; --bg-photo:url(static/bg/bg-light.jpg); --veil-color:rgba(255,255,255,.30);
+  --card:#FFFFFF; --card-2:#F4EEE6; --line:rgba(70,50,30,.13);
+  --glass:color-mix(in srgb, #FFFFFF 50%, transparent);
+  --glass-strong:color-mix(in srgb, #FFFFFF 76%, transparent);
+  --glass-pill:color-mix(in srgb, #FFFFFF 72%, transparent);
+  --glass-sheet:color-mix(in srgb, #FFFFFF 84%, transparent);
+  --glass-line:rgba(255,255,255,.62); --glass-hi:rgba(255,255,255,.95); --rim-lo:rgba(80,55,30,.14);
+  --glass-bright:1.02; --shadow:0 30px 60px -24px rgba(80,55,28,.34); --scrim:rgba(40,28,16,.34);
+  --ink:#2A2622; --ink-2:#453D35; --ink-3:#54493F; --link:#08566F; --focus:#0F6A87; --accent:#54CDEE; --money:#8A6212;
+  --ok:#133B25; --warn:#522D0B; --bad:#6B201A;
+  --ok-s:#2E8A56; --warn-s:#B8641A; --bad-s:#C7392F;
+  --ok-bg:color-mix(in srgb, var(--ok-s) 14%, #FFFFFF); --warn-bg:color-mix(in srgb, var(--warn-s) 14%, #FFFFFF); --bad-bg:color-mix(in srgb, var(--bad-s) 12%, #FFFFFF);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#EFE8DE; --bg-photo:url(static/bg/bg-light.jpg); --veil-color:rgba(255,255,255,.30);
+    --card:#FFFFFF; --card-2:#F4EEE6; --line:rgba(70,50,30,.13);
+    --glass:color-mix(in srgb, #FFFFFF 50%, transparent);
+    --glass-strong:color-mix(in srgb, #FFFFFF 76%, transparent);
+    --glass-pill:color-mix(in srgb, #FFFFFF 72%, transparent);
+    --glass-sheet:color-mix(in srgb, #FFFFFF 84%, transparent);
+    --glass-line:rgba(255,255,255,.62); --glass-hi:rgba(255,255,255,.95); --rim-lo:rgba(80,55,30,.14);
+    --glass-bright:1.02; --shadow:0 30px 60px -24px rgba(80,55,28,.34); --scrim:rgba(40,28,16,.34);
+    --ink:#2A2622; --ink-2:#453D35; --ink-3:#54493F; --link:#08566F; --focus:#0F6A87; --accent:#54CDEE; --money:#8A6212;
+    --ok:#133B25; --warn:#522D0B; --bad:#6B201A;
+    --ok-s:#2E8A56; --warn-s:#B8641A; --bad-s:#C7392F;
+    --ok-bg:color-mix(in srgb, var(--ok-s) 14%, #FFFFFF); --warn-bg:color-mix(in srgb, var(--warn-s) 14%, #FFFFFF); --bad-bg:color-mix(in srgb, var(--bad-s) 12%, #FFFFFF);
+    color-scheme:light;
+  }
+}
+
+/* ── основа ── */
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(var(--veil-color),var(--veil-color)), var(--bg-photo) center / cover no-repeat}
+body{margin:0; color:var(--ink); font:400 16px/1.5 var(--text); -webkit-font-smoothing:antialiased; background:transparent}
+.wrap{max-width:1280px; margin:0 auto; padding:16px 16px 48px}
+@media (min-width:720px){.wrap{padding:24px 32px 64px}}
+h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; letter-spacing:-.01em}
+b,strong,th{font-weight:600}
+a{color:var(--link)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+
+/* ── плиты и таблетки ── */
+.glass,.pane{border:1px solid var(--glass-line); box-shadow:var(--shadow), inset 0 1px 0 var(--glass-hi)}
+.glass{background:var(--glass); border-radius:var(--r-plate); padding:24px}
+.pane{background:var(--glass-strong); border-radius:var(--r-tile); padding:20px; box-shadow:0 14px 34px -18px rgba(20,10,0,.45), inset 0 1px 0 var(--glass-hi)}
+@media (min-width:720px){.glass{padding:32px}}
+.pill{background:linear-gradient(180deg,var(--glass-hi),transparent 55%), var(--glass-pill); border:1px solid var(--glass-line);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--rim-lo);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright))}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root:root{--glass:var(--card); --glass-strong:var(--card); --glass-pill:var(--card); --glass-sheet:var(--card); --glass-line:var(--line); --glass-hi:transparent}
+  .pill,dialog{-webkit-backdrop-filter:none!important; backdrop-filter:none!important}
+}
+
+/* ── верхняя таблетка ── */
+#top{position:sticky; top:12px; z-index:5; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between;
+  border-radius:999px; padding:8px 10px 8px 12px; margin-bottom:28px}
+@media (max-width:719.98px){#top{border-radius:24px; position:static}}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.logo{width:48px; height:48px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--on-accent); font:600 22px/1 var(--display); box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.brand-t{font:600 15px/1.2 var(--display)}
+.brand-s{font-size:13px; color:var(--ink-2)}
+.tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.tag{display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border-radius:999px; font-size:13px;
+  background:var(--glass-strong); border:1px solid var(--glass-line)}
+.seg{display:inline-flex; padding:3px; border-radius:999px; background:var(--glass-strong); border:1px solid var(--glass-line)}
+.seg button{min-width:44px; min-height:32px; padding:0 12px; border:0; border-radius:999px; background:transparent; cursor:pointer; font-size:13px; font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent); color:var(--on-accent)}
+.ibtn{min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--glass-line); background:var(--glass-strong); cursor:pointer; font-size:14px; font-weight:600}
+.ibtn:hover{filter:brightness(1.08)}
+
+/* ── статусы: форма + слово + цвет ── */
+.st{display:inline-flex; align-items:center; gap:8px; min-height:30px; padding:3px 12px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid; white-space:nowrap}
+.st::before{content:""; width:9px; height:9px; flex:none}
+.st.ok{background:var(--ok-bg); color:var(--ok); border-color:var(--ok-s)} .st.ok::before{background:var(--ok-s); border-radius:50%}
+.st.warn{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-s)} .st.warn::before{background:var(--warn-s); transform:rotate(45deg)}
+.st.bad{background:var(--bad-bg); color:var(--bad); border-color:var(--bad-s)} .st.bad::before{background:var(--bad-s)}
+.st.info{background:var(--glass-strong); color:var(--ink-2); border-color:var(--glass-line)} .st.info::before{background:var(--ink-3); border-radius:50%}
+
+/* ── разделы ── */
+.sec{margin:0 0 36px}
+.sec-h{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:0 0 16px; padding:0 4px}
+.sec-h h2{font-size:clamp(22px,3.2vw,32px); line-height:1.15}
+.grid{display:grid; gap:var(--gap); grid-template-columns:1fr}
+@media (min-width:1024px){.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.plate-h{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:18px}
+.plate-h h3{font-size:18px; line-height:1.3}
+.plate-h .sub{font-size:14px; color:var(--ink-2); margin-top:4px}
+.hero{font:600 clamp(40px,6vw,60px)/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.hero small,.fv small{font:600 .4em var(--text); margin-left:.25em; color:var(--ink-2); letter-spacing:0}
+.hero.money{color:var(--money)}
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px}
+.fact{padding:14px 16px; border-radius:18px; background:var(--glass-strong); border:1px solid var(--glass-line)}
+.fv{font:600 22px/1.15 var(--display); font-variant-numeric:tabular-nums}
+.fl{font-size:13px; color:var(--ink-2); margin-top:6px; line-height:1.35}
+.fv.bad{color:var(--bad)} .fv.warn{color:var(--warn)}
+.glass{container-type:inline-size}
+.two{display:grid; gap:28px; grid-template-columns:1fr}
+@container (min-width:720px){.two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.bars{display:grid; gap:10px}
+.bar{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 72px; align-items:center; gap:12px; font-size:14px}
+.bar .t{height:10px; border-radius:99px; background:var(--glass-strong); overflow:hidden}
+.bar .t i{display:block; height:100%; border-radius:99px; background:var(--ink-3)}
+.bar.big .t i{background:var(--money)}
+.bar .v{text-align:right; font-weight:600; font-variant-numeric:tabular-nums}
+.bar.tot{border-top:1px solid var(--line); padding-top:10px; font-weight:600}
+.bar.tot .v{color:var(--ok)}
+.bar.tot .t{visibility:hidden}
+.bar.tot.neg .v,.hero.neg{color:var(--bad)}
+.bar.plus .v{color:var(--ok)} .bar.plus .t i{background:var(--ok-s)}
+.duo{display:flex; flex-wrap:wrap; gap:16px 32px; align-items:flex-end}
+.duo .muted{margin-top:6px}
+.note.alarm{color:var(--bad); font-weight:600}
+/* Главное */
+.gl{margin-bottom:var(--gap)}
+.gl-g{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.gl-t{padding:14px 16px; border-radius:18px; background:var(--glass-strong); border:1px solid var(--glass-line); border-left-width:4px}
+.gl-t.bad{border-left-color:var(--bad-s)} .gl-t.warn{border-left-color:var(--warn-s)} .gl-t.ok{border-left-color:var(--ok-s)}
+.gl-t .fv{font-size:30px}
+.gl-a{margin-top:8px; font-size:13px; line-height:1.35; color:var(--ink)}
+.gl-n{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-2)}
+.gl-n b{color:var(--ink); width:100%}
+.gl-n i{font-style:normal; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+/* Двадцать на сегодня */
+#zv-box{margin-bottom:var(--gap)}
+.zv{display:grid; gap:8px}
+.zv-r{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding:10px 14px; border-radius:14px; background:var(--glass-strong); border:1px solid var(--glass-line)}
+.zv-r.done{opacity:.75} .zv-r.done.zapisalas{border-left:4px solid var(--ok-s)} .zv-r.done.otkaz{border-left:4px solid var(--bad-s)} .zv-r.done.ne_otvetila{border-left:4px solid var(--warn-s)}
+.zv-k{min-width:0; flex:1 1 260px} .zv-s{font-size:13px; color:var(--ink-2); margin-top:2px}
+.zv-a{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.zv-b{min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid var(--glass-line); background:var(--glass); color:var(--ink); font:600 13px var(--text); cursor:pointer}
+.zv-b.zapisalas{border-color:var(--ok-s)} .zv-b.otkaz{border-color:var(--bad-s)} .zv-b.ne_otvetila{border-color:var(--warn-s)}
+.zv-b:disabled{opacity:.5; cursor:wait} .zv-b.sbros{border-style:dashed; font-weight:500}
+.zv-i{font-weight:600; font-size:13px}
+/* Рейтинг мастеров */
+.rk{display:grid; gap:10px}
+.rk-r{display:grid; grid-template-columns:minmax(80px,1fr) minmax(0,2.2fr) 90px 110px; align-items:center; gap:12px; font-size:14px}
+.rk-n{font-weight:600}
+.rk-t{position:relative; height:12px; border-radius:99px; background:var(--glass-strong)}
+.rk-t i{display:block; height:100%; border-radius:99px; background:var(--money)}
+.rk-t::after{content:""; position:absolute; top:-5px; bottom:-5px; left:var(--med); width:2px; background:var(--ink-2); opacity:.7}
+.rk-p{position:absolute; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:var(--bg, #fff); border:2px solid var(--ink-2)}
+.rk-v{text-align:right; font-weight:600; font-variant-numeric:tabular-nums}
+.rk-v .up{color:var(--ok); font-size:11px} .rk-v .dn{color:var(--bad); font-size:11px}
+.rk-d{font-size:12px; color:var(--ink-2)}
+.rk-r.malo{opacity:.5} .rk-r.malo .rk-t i{background:var(--ink-3)}
+@media (max-width:560px){ .rk-r{grid-template-columns:1fr 70px; row-gap:4px} .rk-t{grid-column:1 / -1; order:3} .rk-d{grid-column:1 / -1; order:4} }
+.progs{display:grid; gap:var(--gap); grid-template-columns:1fr; margin-bottom:6px}
+@container (min-width:720px){.progs{grid-template-columns:1fr 1fr}}
+.prog h4{margin:0 0 10px; font:600 15px/1.3 var(--display)}
+.prog .pay{margin:0; padding:7px 4px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; grid-template-columns:18px minmax(0,1fr) auto}
+.prog .pay .d{color:var(--ink-3); font-size:11px}
+.prog .pay.sum{font-weight:600; border-bottom:0; padding-top:10px}
+.ras table{font-size:13px} .ras th,.ras td{padding:8px}
+.ras th small{color:var(--ink-3); font-weight:400}
+.ras tr.grp td{background:var(--card-2); font-weight:600; color:var(--ink-2); font-size:12px; text-transform:uppercase; letter-spacing:.04em}
+.ras tr.sum td{border-top:1px solid var(--ink-3)!important}
+.ras tr.inc td{color:var(--ok)} .ras tr.saldo td{font-weight:600}
+.ras tbody td.l:first-child{position:sticky; left:0; background:var(--card-2); z-index:1}
+.nil{color:var(--ink-3)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--card-2)}
+.fv.money{color:var(--money)}
+.week{display:grid; gap:6px; max-width:420px}
+.wd{display:grid; grid-template-columns:44px 1fr 36px; gap:10px; align-items:center; font-size:14px}
+.wd .t{height:10px; border-radius:99px; background:var(--glass-strong); overflow:hidden} .wd .t i{display:block; height:100%; background:var(--money); border-radius:99px}
+.wd b{text-align:right; font-variant-numeric:tabular-nums}
+.kalwd,.kal{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.kalwd span{font-size:12px; color:var(--ink-3); text-align:center; padding-bottom:2px}
+.kd{position:relative; min-height:78px; padding:6px 8px; border-radius:12px; border:1px solid var(--glass-line); text-align:left; cursor:pointer;
+  background:color-mix(in srgb, var(--money) calc(var(--lvl,0) * 45%), var(--glass-strong)); display:flex; flex-direction:column; gap:1px; font-size:12px; line-height:1.25}
+.kd.empty{background:transparent; border:0; cursor:default}
+.kd.nil{background:var(--glass); color:var(--ink-3); cursor:default}
+.kd.fut{border-style:dashed}
+.kd .dn{font-weight:600; font-size:13px} .kd .du{color:var(--ink-2)} .kd .do{font-weight:600; font-variant-numeric:tabular-nums} .kd .dt{color:var(--ink-3); font-size:11px}
+.kd:focus-visible{outline:2px solid var(--focus)}
+#kal-master{max-width:260px; min-height:38px}
+#kal-mes{min-width:150px; text-transform:capitalize}
+@media (max-width:719.98px){.kd{min-height:58px; padding:4px 5px; font-size:10px} .kd .dt,.kd .du{display:none}}
+.more{margin-top:22px; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 18px; border-radius:999px; border:0;
+  background:var(--accent); color:var(--on-accent); font-weight:600; font-size:15px; cursor:pointer}
+.more:hover{filter:brightness(1.07)}
+.more.ghost{background:var(--glass-strong); color:var(--ink); border:1px solid var(--glass-line)}
+.pays{display:grid; gap:8px; margin-top:20px}
+.pay{display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:12px; align-items:baseline; padding:10px 14px; border-radius:14px; background:var(--glass-strong); border:1px solid var(--glass-line); font-size:14px}
+.pay .d{font-weight:600; font-variant-numeric:tabular-nums}
+.pay .a{font-weight:600; font-variant-numeric:tabular-nums}
+.note{margin-top:14px; font-size:14px; color:var(--ink-2)}
+.banner{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; margin:0 0 20px; padding:14px 18px; border-radius:20px}
+.banner details{flex:1 1 320px}
+.banner summary{cursor:pointer; font-weight:600}
+.banner ul{margin:8px 0 0; padding-left:20px; font-size:14px; color:var(--ink-2)}
+
+/* ── список «кого разбудить» ── */
+.filters{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0 14px}
+.search{flex:1 1 220px; max-width:340px; min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--glass-line); background:var(--glass-strong); color:var(--ink); font:400 15px var(--text)}
+.search::placeholder{color:var(--ink-3)}
+.tablewrap{max-height:70vh; overflow:auto; border-radius:18px; border:1px solid var(--glass-line); background:var(--glass-strong); overscroll-behavior:contain}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th,td{padding:10px 12px; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+th{position:sticky; top:0; z-index:1; background:var(--card-2); color:var(--ink-2); font-size:13px; text-align:right}
+th.l,td.l{text-align:left}
+td.w{white-space:normal; min-width:180px}
+tbody tr+tr td{border-top:1px solid var(--line)}
+tr.sum td{font-weight:600; border-top:1px solid var(--ink-3)!important}
+td.neg{color:var(--bad)}
+.model{border-bottom:1px dashed var(--ink-3); cursor:help}
+.over{display:inline-block; width:9px; height:9px; margin-left:6px; vertical-align:middle}
+.over.bad{background:var(--bad-s)} .over.warn{background:var(--warn-s); transform:rotate(45deg)} .over.ok{background:var(--ok-s); border-radius:50%}
+.segtag{display:inline-grid; place-items:center; min-width:26px; height:24px; padding:0 6px; border-radius:8px; font-weight:600; font-size:12px; border:1px solid var(--glass-line)}
+.empty{padding:28px; text-align:center; color:var(--ink-2)}
+
+/* ── лист снизу (детали) ── */
+dialog.sheet{width:min(980px,100vw); max-height:92vh; margin:auto auto 0; padding:0; border:1px solid var(--glass-line); color:var(--ink);
+  border-radius:var(--r-plate) var(--r-plate) 0 0; background:var(--glass-sheet); box-shadow:var(--shadow), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)); backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+@media (min-width:720px){dialog.sheet{margin:auto; border-radius:var(--r-plate)}}
+dialog.sheet::backdrop{background:var(--scrim)}
+.sheet-head{position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 24px 14px;
+  background:linear-gradient(var(--glass-sheet),var(--glass-sheet)); border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:20px}
+.sheet-x{width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--glass-line); background:var(--glass-strong); cursor:pointer; font-size:20px; line-height:1}
+.sheet-b{padding:8px 24px 28px; overflow:auto; max-height:calc(92vh - 76px)}
+.sheet-b h3{font-size:16px; margin:26px 0 12px}
+.sheet-b p{margin:0 0 12px; color:var(--ink-2)}
+.sheet-b p b{color:var(--ink)}
+.callout{padding:14px 16px; border-radius:16px; background:var(--glass-strong); border:1px solid var(--glass-line); margin:12px 0}
+.callout p:last-child{margin:0}
+.sheet-b .tablewrap{max-height:none}
+ul.assum{margin:0; padding-left:20px} ul.assum li{margin:0 0 10px; color:var(--ink-2)} ul.assum li b{color:var(--ink)}
+.foot{margin-top:40px; padding:18px 22px; border-radius:22px; font-size:14px; color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+.state{max-width:560px; margin:12vh auto 0; text-align:center}
+.state h1{font-size:24px; margin-bottom:12px}
+@media (prefers-reduced-motion:no-preference){.more,.ibtn{transition:filter .15s}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="state glass" id="loading"><p class="muted">Загружаю цифры…</p></div>
+</div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-head"><h2 id="sheet-h"></h2><button type="button" class="sheet-x" id="sheet-x" aria-label="Закрыть">×</button></div>
+  <div class="sheet-b" id="sheet-b"></div>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+
+// ── язык ──────────────────────────────────────────────────────────────────────
+var LANG = 'ru';
+try { LANG = localStorage.getItem('salon-lang') === 'da' ? 'da' : 'ru'; } catch (e) {}
+var MES = {
+  ru: ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
+  da: ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december']
+};
+var MES_K = {
+  ru: ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],
+  da: ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec']
+};
+var T = {
+  ru: {
+    brand:'Табло салона', brandSub:'Финансы и клиенты', dataOn:'Данные на', period:'Период', logout:'Выйти', theme:'Тема',
+    stale:'Пора обновить', staleHelp:'Выгрузите свежие записи клиентов и скажите Claude: «обнови цифры»',
+    warnings:'Предупреждения расчёта', finances:'Финансы', modelChip:'Затраты — модель, выручка — факт', factChip:'Затраты подтверждены',
+    profitT:'Как формируется прибыль', profitS:'Из каждых 100 kr, которые заплатил клиент',
+    thin:'Прибыль тонкая', ok:'В норме', loss:'Убыток',
+    netYear:'чистая прибыль за 12 месяцев, после всех налогов', lossYear:'убыток за 12 месяцев: расходы больше выручки', revenue:'выручка с клиентов, вкл. moms',
+    margin:'чистая маржа · норма отрасли 8–15 %', reserve:'запас прочности: минус при потере {n} визитов в месяц', perMonth:'kr/мес',
+    reserveNeg:'не хватает до точки безубыточности: это {n} визитов в месяц',
+    i100:{moms:'Moms (НДС) 25 %', zarplaty_vznosy:'Зарплаты и взносы', arenda:'Аренда', raskhodniki:'Расходники', prochee:'Прочее, амортизация, налог на прибыль', vladelcu:'Осталось владельцу'},
+    oz:{h:'Отзывы', s:'рейтинг и сколько новых отзывов; снимок открытых страниц раз в неделю', otz:'отзывов', name:{google:'Google', trustpilot:'Trustpilot'},
+      delta:'{n} отзывов и {r} ★ с {d} · ≈ {m} новых в месяц', posl:'последний отзыв {d}', norm:'цель: от 4,6 ★ и 6–8 новых отзывов в месяц',
+      act:'просить отзыв сразу после визита: ссылка в SMS «спасибо», мастер напоминает на кассе', snyato:'снято {d}', staroe:'снято {d} — устарело, обновите', otkryt:'открыть'},
+    zv:{h:'Двадцать на сегодня', s:'самые ценные из «пропавших»; отметьте результат после звонка или SMS', cnt:'сделано {a} из {b}',
+      b:{zapisalas:'Записалась', otkaz:'Отказ', ne_otvetila:'Не ответила'}, otmena:'отменить', sms:'SMS можно', tolkoZv:'только звонок',
+      ritm:'не была {n} дн., обычно раз в {c} дн.', pusto:'На сегодня никого: все обзвонены или ждут повторного звонка.',
+      itH:'За всё время:', kontrol:'Контрольная группа: {n} человек (каждый десятый) в «двадцать на сегодня» не попадают. Через месяц сравним, сколько вернулось из обзвоненных и из контрольной — так будет видно, работают ли звонки.',
+      oshibka:'Не удалось сохранить отметку. Проверьте интернет и нажмите ещё раз.'},
+    gl:{h:'Главное', s:'деньги — по выписке банка до {d}; доли — от выручки без moms за 12 месяцев', ned:'нед.',
+      denL:'свободных денег хватит', denN:'норма: от 4 недель', denA:'положите свежую выписку во «Входящие»; до неё — отложить закупки, продавать værdikort',
+      ostL:'из каждых 100 kr остаётся салону', ostN:'норма: +8…+15 kr', ostA:'больше всего съедают сотрудники ({s} kr) и аренда ({a} kr)',
+      zpL:'сотрудникам от выручки', zpN:'норма 40–50 %, красное — выше 55 %', zpA:'главный рычаг — выручка мастера за день и условия оплаты мастеров',
+      arL:'аренда от выручки', arN:'норма 8–12 %, красное — выше 15 %', arA:'больше выручки с того же места: сдать свободные кресла, заполнить будние часы',
+      nH:'Государству из каждых 1000 kr клиента:', n1:'moms клиента — салон только собирает', n2:'налог мастеров — салон удерживает из зарплаты', n3:'налоги самого салона'},
+    rk:{h:'Рейтинг мастеров · {m}', s:'сколько салону осталось за рабочий день после оплаты мастера, kr', own:'только для владелицы', dni:'{n} дн.', malo:'мало дней',
+      pT:'месяц назад: {v} kr', leg:'Черта — середина команды ({m} kr за день). Кружок — тот же мастер месяцем раньше. Оборот посчитан по прайсу: касса не ведётся, это оценка.'},
+    i100B:{moms:'Moms к уплате', zarplaty_vznosy:'Сотрудникам', arenda:'Аренда', raskhodniki:'Расходники и товар', prochie_fakt:'Прочие расходы и налог на прибыль', dop_dohody:'Прочие поступления', vladelcu:'Остаётся салону'},
+    profitTB:'Из каждых 100 kr, которые заплатили клиенты', profitSB:'по деньгам на счёте салона · {p}',
+    staffH:'уходит сотрудникам', leftH:'остаётся салону', leftHneg:'салон теряет',
+    staffShare:'сотрудникам от выручки после moms · норма 40–50 %', revenueB:'оплаты клиентов за 12 месяцев, вкл. moms',
+    cashNow:'на счету {d} · год назад было {x} kr', runway:'Хватит примерно на {n} нед. расходов, если оплаты остановятся',
+    rasH:'Куда уходят деньги', rasS:'расходы по месяцам по выписке банка · {p} · тыс. kr',
+    progH:'Что платить в {m}', progNote:'Прогноз по выписке до {d}: ежемесячные платежи — среднее за три последних месяца, остальные — как в том же месяце год назад. Moms и налог на прибыль — в календаре налогов.', progTot:'Итого примерно',
+    colStat:'Статья', colFreq:'Как часто', colYear:'За год',
+    freq:{mes:'каждый месяц', pochti_mes:'почти каждый месяц', chasto:'часто', kvartal:'раз в квартал', polgoda:'раз в полгода: 1 марта и 1 сентября', dva_raza:'дважды в год: 20 марта и 20 ноября', neskolko:'несколько раз в год', god:'раз в год', net:'—'},
+    grp:{sotrudniki:'Сотрудники', arenda:'Аренда', moms:'Moms', raskhodniki:'Расходники и товар', prochie:'Прочие расходы', nalog_pribyl:'Налог на прибыль', vladelcy:'Владельцам'},
+    rowsTot:'Все расходы', rowsIn:'Оплаты клиентов', rowsInOther:'Прочие поступления', rowsSaldo:'На счету в конце месяца',
+    repB:'Отчёт за 12 месяцев по деньгам на счёте ({p})', revInB:'Оплаты клиентов (вкл. moms)', momsB:'− Moms к уплате (два последних полугодия)', revExB:'Выручка после moms', pbtB:'Результат до налога на прибыль', sskatB:'− Налог на прибыль (уплачено)', netB:'Результат: остаётся салону',
+    lineB:{zarplaty:'Сотрудникам (зарплата, налоги сотрудников, отпускные, ATP)', prochie:'Прочие расходы', dop_dohody:'Прочие поступления (субаренда, кресло, субсидия, счета)'},
+    staffCallH:'Главное — доля сотрудников.', staffCallP:'Сотрудникам уходит {s} kr из каждых 100 kr от клиентов, это {p} выручки после moms при норме 40–50 %. Чтобы выйти в ноль при тех же расходах, оплаты клиентов должны вырасти до {t} kr в месяц (сейчас {c}).',
+    notesB:[['Деньги по факту.','Всё взято из выписки бизнес-счёта: сколько пришло от клиентов и сколько и куда ушло. Это движение денег, а не бухгалтерская прибыль.'],
+            ['Moms.','В 12 месяцев попали три расчёта по moms; на год взяты два последних полугодия.'],
+            ['Без амортизации.','Износ оборудования деньгами не платится, поэтому в этом отчёте его нет.'],
+            ['Проверить у бухгалтера.','В «Сотрудникам» — все переводы зарплат через Overførselsservice. Если среди них есть зарплата владельцев, она тоже здесь.'],
+            ['Статьи.','Операции раскладываются по правилам в nastrojki/kategorii.json. Если операция попала не туда, скажите Claude: «настрой финансы».']],
+    bankSrc:'выписка банка {s} – {p}',
+    cashYear:'Год назад на счету было {x} kr.', svobH:'свободные деньги на {d}', svobL:'на счету {s} kr, из них {c} kr — налоги и зарплаты, которые уже надо отдать',
+    svobNeg:'Свободных денег нет: на счету меньше, чем салон уже должен государству и сотрудникам.', runwayF:'Свободных денег хватит примерно на {n} нед. расходов, если оплаты клиентов остановятся',
+    chuzhieL:'на {d} уже не ваши: налоги и зарплаты, которые надо отдать',
+    svobT:'Свободные деньги на {d}',
+    svobRows:{saldo:'На счету', moms_prosh:'− Moms за {n}-е полугодие {y} (ещё не заплачен)', moms_tek:'− Moms, накопленный с 1 {m}', a_skat_prosh:'− A-skat и AM-bidrag за {pm} (срок 10-го)', a_skat_tek:'− A-skat и AM-bidrag за {tm} (накоплено)', feriepenge_prosh:'− Отпускные за {pm}', feriepenge_tek:'− Отпускные за {tm} (накоплено)', zarplata_tek:'− Зарплата за отработанные дни ({tm})', itog:'Свободные деньги'},
+    svobNote:'Moms — по фактической доле: в среднем {p} kr с каждых 100 kr от клиентов уходит в moms (два последних расчёта). A-skat, отпускные и зарплата — средние за 12 месяцев.',
+    fullReport:'Полный отчёт и допущения',
+    taxT:'Налоги: что скоро платить', taxS:'Moms, A-skat, взносы, selskabsskat', in:'через {n} дн.', today:'сегодня', overdue:'срок прошёл',
+    deadline:'срок', onAccount:'лежало на счету в день данных, но уже не ваше', toState:'уходит в казну за 12 мес ({p} выручки)',
+    allTaxes:'Все налоги и календарь', forecast:'прогноз',
+    clientsH:'Клиенты, которых стоит разбудить', people:'{n}',
+    wbS:'Ходили минимум дважды и пропали',
+    ifOnce:'если каждый вернётся хотя бы один раз', smsYes:'дали согласие на SMS', withEmail:'с email', brought:'принесли салону за всё время',
+    expected:'человек вернутся при обычном отклике 15–25 %',
+    all:'Все', segS:'Спящие', segP:'Потерянные', segU:'Ушли', search:'Найти по имени', howCall:'Как звонить',
+    none:'Никого не нашлось.', csv:'Полный список с телефонами и email — файл dannye/kogo-razbudit.csv в папке табло (открывается в Excel). Он лежит только на этом компьютере.',
+    col:{n:'№', klient:'Клиент', seg:'Сегмент', viz:'Визитов', cikl:'Ходила раз в, дн.', net:'Не была, дн.', chek:'Чек', prinesla:'Принесла', master:'Мастер', sms:'SMS', usluga:'Что предложить'},
+    yes:'да', no:'нет',
+    segName:{S:'С', P:'П', U:'У'},
+    footCalc:'Расчёт сделан {d} по выгрузкам программы записи:', footHow:'Выручка — по записям клиентов и прайсу салона: одна услуга одному клиенту в один день считается один раз. Затраты, отмеченные пунктиром, — модель, их нужно подтвердить у бухгалтера.',
+    footUpd:'Обновить цифры: выгрузите записи из программы записи клиентов в папку ISTOCHNIKI/zapisi и скажите Claude «обнови цифры».',
+    noData:'Цифр пока нет', noDataP:'Откройте эту папку в Claude и скажите: «обнови цифры». Claude посчитает всё по выгрузке записей, потом обновите страницу.',
+    err:'Не получилось загрузить цифры', errP:'Проверьте, что окно «Запустить табло» открыто, и обновите страницу.',
+    // детали: прибыль
+    rep12:'Отчёт за 12 месяцев', cLine:'Строка', cYear:'За год, kr', cMonth:'В месяц, kr', cShare:'% от выручки без moms', cBench:'Бенчмарк',
+    revIn:'Выручка с клиентов (вкл. moms)', rateDK:'ставка DK', revEx:'Выручка компании (без moms)', ebitda:'EBITDA', pbt:'Прибыль до налога',
+    sskat:'− Selskabsskat 22 %', net:'Чистая прибыль',
+    line:{raskhodniki:'Расходники (гель, лак, воск, бельё)', arenda:'Аренда', zarplaty:'Зарплаты (брутто)', vznosy:'Взносы работодателя (ATP, AUB, AES, barsel)', soft:'Софт, SMS, сайт, маркетинг', prochie:'Прочие расходы', amortizaciya:'Амортизация'},
+    model:'модель', fact:'факт',
+    fotH:'Главный рычаг результата — доля ФОТ.',
+    fotP:'В модели зарплаты — {p} от выручки без moms. Фактическая доля по расчётным листам и годовому отчёту может заметно отличаться, и именно она чаще всего отделяет прибыльный салон от убыточного. Управляется она не сокращением людей, а загрузкой: те же зарплаты при большем числе визитов дают меньшую долю.',
+    beH:'Точка безубыточности',
+    beN:'Постоянные расходы {f} kr в год. Каждая крона от клиента после moms и расходников оставляет {v} øre. Значит салон выходит в ноль на {y} kr в год вкл. moms = {m} kr в месяц. Сейчас {c} — до нуля не хватает {r} kr в месяц, это около {n} визитов.',
+    beP:'Постоянные расходы {f} kr в год. Каждая крона от клиента после moms и расходников оставляет {v} øre. Значит салон выходит в ноль на {y} kr в год вкл. moms = {m} kr в месяц. Сейчас {c} — запас прочности {r} kr в месяц, это около {n} визитов.',
+    scH:'Что меняет результат', scA:'Действие', scP:'Прибыль до налога', scB:'Чем подкреплено',
+    sc:{seychas:'Сейчас', roznica:'Розница {p} от сервиса', arenda:'Аренда {a} → {b} kr/мес', vizity:'+{p} визитов', perezapis:'Перезапись: интервал {a} → {b} дней'},
+    scBasis:{seychas:'чистыми после налога — {n}', roznica:'дополнительный доход к услугам', arenda:'переговоры или субаренда пустых часов', vizity:'больше визитов той же командой', perezapis:'+{n} визитов, мощность есть'},
+    scNote:'С каждой дополнительной кроны прибыли 22 øre уйдут на selskabsskat.',
+    asH:'Допущения модели — что подтвердить у бухгалтера',
+    as:[['Доля ФОТ.','Если зарплаты взяты по отраслевой норме, а не по факту, точную цифру даёт расчётный лист Danløn или Proløn за 12 месяцев — это первое, что стоит подставить в модель.'],
+        ['Арендаторы рабочих мест.','Если часть мастеров арендует место, их выручка — не выручка салона, а салон получает за место фиксированную плату. Это самое крупное допущение: оно меняет и выручку, и ФОТ.'],
+        ['Скидки и комбо.','Выручка считается по прайсу. Реальные суммы ниже на величину скидок, комби-цен и цен постоянного клиента.'],
+        ['Аренда с moms или без.','Если арендодатель добровольно зарегистрирован по moms, входящий НДС с аренды вычитается из moms к уплате. Если нет, moms к уплате вырастет.'],
+        ['Форма занятости.','Почасовые сотрудники — feriepenge 12,5 % в FerieKonto; funktionær — оплачиваемый отпуск и ferietillæg 1 %. От этого зависит строка отпускных.'],
+        ['Пенсия по коллективному договору.','Если салон под overenskomst, добавляется взнос работодателя 8–12 % от зарплаты. В модели он равен нулю — это надо проверить.']],
+    srcH:'Откуда каждая строка затрат',
+    // детали: налоги
+    taxDet:'Налоги: как считаются и когда платить',
+    yearH:'Что компания платит за 12 месяцев', tTax:'Налог', tBase:'База и ставка', tSum:'За год, kr', tFreq:'Периодичность', tWhose:'Чьи это деньги',
+    tx:{moms:['Moms','25 % на услуги. Исходящий {o} минус входящий ≈{i}','раз в полгода (оборот < 5 млн)','расход компании'],
+        a_skat:['A-skat + AM-bidrag','AM 8 % от брутто + подоходный ≈35 % от остатка','ежемесячно, до 10-го числа','деньги сотрудников — вы только перечисляете'],
+        vznosy:['ATP, AUB, AES, barsel.dk','ATP ≈198 kr/мес за полную ставку + фиксированные взносы','ежеквартально','расход компании'],
+        ferie:['Feriepenge','12,5 % от брутто-зарплаты почасовых','ежемесячно в FerieKonto','обязательство перед сотрудником'],
+        selskabsskat:['Selskabsskat','22 % от прибыли {b} kr','аванс двумя ставками: 20 марта и 20 ноября','расход компании']},
+    tTotal:'Всего проходит через компанию', tOwn:'из них собственные расходы — {n}', tNoFerie:'feriepenge в итог не входят: это деньги сотрудников, отложенные на отпуск',
+    momsH:'Главное про moms.',
+    momsP:'Клиент платит {c} kr за визит — но {m} kr из них никогда не были деньгами салона. Это НДС, который лежит на счету до срока платежа и создаёт иллюзию, что денег больше, чем есть. Правило простое: 20 % от каждой суммы, пришедшей от клиента, сразу мысленно откладывайте.',
+    calH:'Календарь платежей', cDate:'Срок', cPay:'Платёж', cSum:'Сумма, kr', cNote:'Комментарий',
+    cal:{moms:'Moms за {n}-е полугодие {y}', a_skat:'A-skat и AM-bidrag за {m}', aconto:'Acontoskat, {n}-я ставка {y}'},
+    calN:{moms:'Полугодовой период: оборот меньше 5 млн kr', momsF:'Прогноз: прошедшие месяцы — по записям, остальные — как год назад', a_skat:'Ежемесячно, до 10-го числа', a_skatS:'10-е — выходной, срок сдвигается на понедельник', aconto:'Половина ожидаемого налога на прибыль за год'},
+    calPast:'прошёл', holidays:'Датские праздники в сроках не учтены: если срок выпал на праздник, проверьте дату на skat.dk.',
+    accH:'Сколько должно было лежать на счету в день данных ({d})',
+    acc:{momsFull:'Moms за {n}-е полугодие {y}, срок {d}', momsPart:'Moms, накопленный с 1 {m}', a_skat:'A-skat и AM-bidrag за {m}', a_skatN:'A-skat и AM-bidrag за {m} (накоплено)', aconto:'Selskabsskat, ставка к {d}'},
+    accTot:'Итого чужих денег на счету',
+    accP:'Если на счету меньше этой суммы — салон уже живёт за счёт чужих денег, и разрыв всплывёт в ближайший срок платежа.',
+    doH:'Что с этим делать',
+    doP:['Завести отдельный счёт «налоги» и в конце каждой недели переводить туда 20 % от выручки плюс сумму A-skat из расчётного листа. Тогда срок moms не будет неожиданностью.',
+         'Убыток прошлых лет, если он был, не пропадает: он переносится на будущие прибыльные годы и уменьшает selskabsskat, когда прибыль появляется. Бухгалтеру стоит проверить, учтён ли перенос — это прямая экономия до 22 % от суммы убытка.',
+         'Полугодовой период по moms — это преимущество: деньги остаются в обороте до полугода. Но только если они действительно отложены, а не потрачены.',
+         'Каждая покупка для салона с чеком и moms уменьшает налог к уплате на 20 % от суммы чека — при условии, что чек попал в бухгалтерию.'],
+    taxLaw:'Ставки и сроки — по датским правилам на 2026 год: moms 25 %, полугодовой период при обороте до 5 млн kr со сроками 1 сентября и 1 марта; A-skat и AM-bidrag для малых работодателей — до 10-го числа следующего месяца; selskabsskat 22 %. Конкретные суммы по зарплатным налогам берутся из расчётного листа Danløn или Proløn.',
+    // детали: звонки
+    callDet:'Кого вернуть: как звонить',
+    callIntro:'{n}: каждый был минимум {v} и не приходил {d} дней и больше. Отсортированы по приоритету: сколько принесла за всё время × вес сегмента (спящий — 1, потерянный — 0,5, ушёл — 0,25). Сегменты: С — спящий 3–6 мес ({s}), П — потерянный 6–12 мес ({p}), У — ушёл больше года назад ({u}).',
+    call:[['Не «мы скучаем».','Конкретная услуга из её истории и конкретная дата: «Вы обычно делаете [услуга] раз в три недели, последний раз были в апреле. У вашего мастера освободилось время в четверг в 14:00 — записать?»'],
+          ['Свой мастер.','Звонит или подписывает сообщение тот мастер, к которому она ходила. Это удваивает отклик по сравнению с общей рассылкой.'],
+          ['Сверху вниз, 20 человек в день.','Список отсортирован по деньгам. Не «обзвонить всех», а «первые двадцать сегодня».']],
+    noSmsH:'Без согласия на SMS — только звонок.', noSmsP:'Из списка согласия не давали: {n}. Массовая рассылка им — нарушение GDPR и датских правил маркетинга.',
+    respH:'Отклик 15–25 % за 30 дней', respP:'— отраслевая норма для такой кампании. Значит из {n} вернутся {a}–{b}, это {x}–{y} kr первым кругом.',
+    sotrH:'Сотрудники в деньгах', sotrS:'{p} · по записям клиентов и условиям оплаты мастеров',
+    sotrF:{oborot:'оборот мастеров с moms', oplata:'оплата мастерам до налогов', vklad:'остаётся салону после оплаты мастеров', nalogi:'налоги из зарплат (A-skat и AM-bidrag)', moms:'moms в чеках клиентов'},
+    sotrC:{imya:'Мастер', usl:'Условия', dni:'Дней', viz:'Визитов', chas:'Часов', oborot:'Оборот с moms', oplata:'Оплата мастеру', nalogi:'Налоги из зп', ferie:'Отпускные и ATP', vklad:'Салону', den:'Салону за день', vchas:'Оборот за час'},
+    uslTip:{procent:'{p} мастеру', oklad:'оклад {o} kr', arenda:'аренда места {a} kr', net:'не сотрудник'},
+    byvshij:'бывший', neUkaz:'условия не указаны — 50/50', bezMastera:'Мастер не указан',
+    sotrOther:'Не мастера: {n}, оклад {o} kr в год',
+    sotrSverka:'Сверка: по модели стоимость сотрудников {m} kr за год, по выписке банка ({p}) — {b} kr. Разница — из-за разных периодов, скидок (выручка считается по прайсу) и сотрудников без записей.',
+    sotrNotes:'Оборот — по прайсу салона, одна услуга клиенту в день считается один раз; записи на столы и кресла без имени мастера отнесены к мастеру, с которым они раздвоены. Оплата — по таблице условий: доля от выручки без moms или оклад. Налоги из зарплат и ATP — фактические суммы по банку, разделены пропорционально зарплате; отпускные — 12,5 % от зарплаты. «Салону» — выручка без moms минус всё, что стоит мастер; аренду помещения и прочие расходы ещё предстоит покрыть из этой суммы.',
+    noTime:'Время записей ещё не выгружено из программы записи: часы — по длительности услуг в прайсе.',
+    mDet:'{n}: по месяцам', mC:{m:'Месяц', dni:'Дней', chas:'Часов', oborot:'Оборот', oplata:'Оплата', vklad:'Салону'},
+    mWeek:'В какие дни недели работает', mTime:'Обычно с {a} до {b} (по {n} дням со временем записей)',
+    wd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+    kalH:'Календарь оказанных услуг', kalS:'по дням: сколько услуг и на какую сумму · нажмите на день, чтобы увидеть мастеров',
+    kalAll:'Все мастера', kalTot:'За месяц: {u} услуг, {o} kr, рабочих дней {d}', kalU:'усл.', kalDay:'{d}: {u} услуг, {o} kr', kalNone:'В этот день услуг нет.',
+    whyH:'Почему это первое действие в плане.', whyP:'Оно не требует ни настроек в системе, ни решений владельца, ни денег — только телефон и список. И оно единственное, что даёт выручку уже на этой неделе.'
+  },
+  da: {
+    brand:'Salonens tavle', brandSub:'Økonomi og kunder', dataOn:'Data pr.', period:'Periode', logout:'Log ud', theme:'Tema',
+    stale:'Bør opdateres', staleHelp:'Eksportér friske bookinger, og skriv til Claude: «opdater tallene»',
+    warnings:'Advarsler fra beregningen', finances:'Økonomi', modelChip:'Omkostninger er en model, omsætning er fakta', factChip:'Omkostninger er bekræftet',
+    profitT:'Sådan dannes overskuddet', profitS:'Af hver 100 kr., kunden betaler',
+    thin:'Tyndt overskud', ok:'Inden for normen', loss:'Underskud',
+    netYear:'nettooverskud for 12 måneder, efter alle skatter', lossYear:'underskud for 12 måneder: udgifterne er større end omsætningen', revenue:'omsætning fra kunder, inkl. moms',
+    margin:'nettomargin · branchenorm 8–15 %', reserve:'sikkerhedsmargin: underskud ved {n} færre besøg om måneden', perMonth:'kr./md.',
+    reserveNeg:'mangler op til nulpunktet: det svarer til {n} besøg om måneden',
+    i100:{moms:'Moms 25 %', zarplaty_vznosy:'Løn og bidrag', arenda:'Husleje', raskhodniki:'Forbrugsvarer', prochee:'Øvrigt, afskrivninger, selskabsskat', vladelcu:'Tilbage til ejeren'},
+    oz:{h:'Anmeldelser', s:'bedømmelse og antal nye anmeldelser; øjebliksbillede af de offentlige sider en gang om ugen', otz:'anmeldelser', name:{google:'Google', trustpilot:'Trustpilot'},
+      delta:'{n} anmeldelser og {r} ★ siden {d} · ca. {m} nye om måneden', posl:'seneste anmeldelse {d}', norm:'mål: mindst 4,6 ★ og 6–8 nye anmeldelser om måneden',
+      act:'bed om en anmeldelse lige efter besøget: link i tak-sms’en, og medarbejderen minder om det ved kassen', snyato:'hentet {d}', staroe:'hentet {d} — forældet, opdater', otkryt:'åbn'},
+    zv:{h:'Tyve i dag', s:'de mest værdifulde af de »forsvundne«; marker resultatet efter opkaldet eller sms’en', cnt:'{a} af {b} klaret',
+      b:{zapisalas:'Booket', otkaz:'Afslag', ne_otvetila:'Intet svar'}, otmena:'fortryd', sms:'sms tilladt', tolkoZv:'kun opkald',
+      ritm:'ikke været her i {n} dage, plejer at komme hver {c}. dag', pusto:'Ingen i dag: alle er ringet op eller venter på et nyt opkald.',
+      itH:'I alt:', kontrol:'Kontrolgruppe: {n} personer (hver tiende) kommer ikke med i »Tyve i dag«. Om en måned sammenligner vi, hvor mange der er vendt tilbage blandt dem, der blev ringet op, og i kontrolgruppen — så kan vi se, om opkaldene virker.',
+      oshibka:'Markeringen kunne ikke gemmes. Tjek internettet, og prøv igen.'},
+    gl:{h:'Det vigtigste', s:'penge — ifølge kontoudtog til og med {d}; andele — af omsætningen ekskl. moms for 12 måneder', ned:'uger',
+      denL:'de frie midler rækker til', denN:'norm: mindst 4 uger', denA:'læg et nyt kontoudtog i »Входящие«; indtil da: udskyd indkøb, sælg værdikort',
+      ostL:'af hver 100 kr. går til salonen', ostN:'norm: +8…+15 kr', ostA:'de største poster er medarbejderne ({s} kr) og huslejen ({a} kr)',
+      zpL:'til medarbejderne af omsætningen', zpN:'norm 40–50 %, rødt over 55 %', zpA:'det vigtigste håndtag er medarbejderens omsætning pr. dag og lønvilkårene',
+      arL:'husleje af omsætningen', arN:'norm 8–12 %, rødt over 15 %', arA:'mere omsætning fra samme lokale: lej ledige stole ud, fyld timerne på hverdage',
+      nH:'Til staten af hver 1000 kr. fra kunden:', n1:'kundens moms — salonen opkræver den blot', n2:'medarbejdernes skat — salonen trækker den i lønnen', n3:'salonens egne skatter og bidrag'},
+    rk:{h:'Rangliste over medarbejdere · {m}', s:'hvor meget salonen har tilbage pr. arbejdsdag efter lønnen til medarbejderen, kr', own:'kun for ejeren', dni:'{n} dage', malo:'få dage',
+      pT:'måneden før: {v} kr', leg:'Stregen er holdets midte ({m} kr. pr. dag). Cirklen er samme medarbejder måneden før. Omsætningen er beregnet ud fra prislisten: kassen bruges ikke, så det er et skøn.'},
+    i100B:{moms:'Moms til betaling', zarplaty_vznosy:'Til medarbejderne', arenda:'Husleje', raskhodniki:'Forbrugsvarer og varer', prochie_fakt:'Øvrige udgifter og selskabsskat', dop_dohody:'Øvrige indtægter', vladelcu:'Tilbage til salonen'},
+    profitTB:'Af hver 100 kr., kunderne har betalt', profitSB:'ud fra pengene på salonens konto · {p}',
+    staffH:'betales til medarbejderne', leftH:'bliver i salonen', leftHneg:'salonen mister',
+    staffShare:'til medarbejderne af omsætningen efter moms · norm 40–50 %', revenueB:'kundebetalinger på 12 måneder, inkl. moms',
+    cashNow:'på kontoen {d} · for et år siden {x} kr.', runway:'Rækker til ca. {n} ugers udgifter, hvis kunderne holder op med at betale',
+    rasH:'Hvor pengene går hen', rasS:'udgifter pr. måned efter kontoudtog · {p} · tusind kr.',
+    progH:'Hvad skal betales i {m}', progNote:'Prognose ud fra kontoudtog til {d}: faste månedlige betalinger er gennemsnittet af de sidste tre måneder, resten som samme måned sidste år. Moms og selskabsskat står i skattekalenderen.', progTot:'I alt ca.',
+    colStat:'Post', colFreq:'Hvor ofte', colYear:'Pr. år',
+    freq:{mes:'hver måned', pochti_mes:'næsten hver måned', chasto:'ofte', kvartal:'kvartalsvis', polgoda:'halvårligt: 1. marts og 1. september', dva_raza:'to gange om året: 20. marts og 20. november', neskolko:'nogle gange om året', god:'en gang om året', net:'—'},
+    grp:{sotrudniki:'Medarbejdere', arenda:'Husleje', moms:'Moms', raskhodniki:'Forbrugsvarer og varer', prochie:'Øvrige udgifter', nalog_pribyl:'Selskabsskat', vladelcy:'Til ejerne'},
+    rowsTot:'Alle udgifter', rowsIn:'Kundebetalinger', rowsInOther:'Øvrige indtægter', rowsSaldo:'På kontoen ved månedens udgang',
+    repB:'Regnskab for 12 måneder efter pengene på kontoen ({p})', revInB:'Kundebetalinger (inkl. moms)', momsB:'− Moms til betaling (de sidste to halvår)', revExB:'Omsætning efter moms', pbtB:'Resultat før selskabsskat', sskatB:'− Selskabsskat (betalt)', netB:'Resultat: tilbage til salonen',
+    lineB:{zarplaty:'Til medarbejderne (løn, A-skat, feriepenge, ATP)', prochie:'Øvrige udgifter', dop_dohody:'Øvrige indtægter (fremleje, stoleleje, tilskud, fakturaer)'},
+    staffCallH:'Det vigtigste er lønandelen.', staffCallP:'Medarbejderne får {s} kr. af hver 100 kr. fra kunderne, det er {p} af omsætningen efter moms mod en norm på 40–50 %. For at gå i nul med de samme udgifter skal kundebetalingerne op på {t} kr. om måneden (nu {c}).',
+    notesB:[['Faktiske penge.','Alt er hentet fra erhvervskontoens udtog: hvad der er kommet ind fra kunderne, og hvad der er gået ud og til hvad. Det er pengestrømme, ikke et bogført overskud.'],
+            ['Moms.','12 måneder rummer tre momsafregninger; for et år er de sidste to halvår brugt.'],
+            ['Uden afskrivninger.','Slid på udstyr betales ikke med penge, så det er ikke med her.'],
+            ['Tjekkes med bogholderen.','«Til medarbejderne» rummer alle lønoverførsler via Overførselsservice. Hvis ejernes løn er blandt dem, er den også her.'],
+            ['Poster.','Posteringerne fordeles efter reglerne i nastrojki/kategorii.json. Er en postering havnet forkert, så skriv til Claude: «opsæt økonomien».']],
+    bankSrc:'kontoudtog {s} – {p}',
+    cashYear:'For et år siden stod der {x} kr. på kontoen.', svobH:'frie midler pr. {d}', svobL:'på kontoen {s} kr., heraf {c} kr. i skat og løn, der allerede skal betales',
+    svobNeg:'Der er ingen frie midler: der står mindre på kontoen, end salonen allerede skylder staten og medarbejderne.', runwayF:'De frie midler rækker til ca. {n} ugers udgifter, hvis kunderne holder op med at betale',
+    chuzhieL:'tilhører pr. {d} ikke længere salonen: skat og løn, der skal betales',
+    svobT:'Frie midler pr. {d}',
+    svobRows:{saldo:'På kontoen', moms_prosh:'− Moms for {n}. halvår {y} (endnu ikke betalt)', moms_tek:'− Moms optjent siden 1. {m}', a_skat_prosh:'− A-skat og AM-bidrag for {pm} (frist den 10.)', a_skat_tek:'− A-skat og AM-bidrag for {tm} (optjent)', feriepenge_prosh:'− Feriepenge for {pm}', feriepenge_tek:'− Feriepenge for {tm} (optjent)', zarplata_tek:'− Løn for arbejdede dage ({tm})', itog:'Frie midler'},
+    svobNote:'Moms efter den faktiske andel: i gennemsnit går {p} kr. af hver 100 kr. fra kunderne til moms (de sidste to afregninger). A-skat, feriepenge og løn er gennemsnit for 12 måneder.',
+    fullReport:'Fuldt regnskab og forudsætninger',
+    taxT:'Skat: hvad skal snart betales', taxS:'Moms, A-skat, bidrag, selskabsskat', in:'om {n} dage', today:'i dag', overdue:'fristen er overskredet',
+    deadline:'frist', onAccount:'stod på kontoen på datadagen, men var ikke længere jeres', toState:'går til staten på 12 mdr. ({p} af omsætningen)',
+    allTaxes:'Alle skatter og kalender', forecast:'prognose',
+    clientsH:'Kunder, der skal hentes tilbage', people:'{n}',
+    wbS:'Har været her mindst to gange og er forsvundet',
+    ifOnce:'hvis hver enkelt kommer bare én gang', smsYes:'har givet samtykke til SMS', withEmail:'med e-mail', brought:'har lagt i salonen i alt',
+    expected:'personer kommer tilbage ved normal respons på 15–25 %',
+    all:'Alle', segS:'Sovende', segP:'Tabte', segU:'Væk', search:'Søg efter navn', howCall:'Sådan ringer I',
+    none:'Ingen fundet.', csv:'Den fulde liste med telefon og e-mail ligger i filen dannye/kogo-razbudit.csv i tavlens mappe (åbnes i Excel). Den findes kun på denne computer.',
+    col:{n:'Nr.', klient:'Kunde', seg:'Segment', viz:'Besøg', cikl:'Interval, dage', net:'Dage siden sidste besøg', chek:'Bon', prinesla:'Har lagt', master:'Medarbejder', sms:'SMS', usluga:'Hvad skal tilbydes'},
+    yes:'ja', no:'nej',
+    segName:{S:'S', P:'T', U:'V'},
+    footCalc:'Beregnet {d} ud fra eksport fra bookingprogrammet:', footHow:'Omsætningen er beregnet ud fra kundernes bookinger og salonens prisliste: én behandling til én kunde på én dag tælles én gang. Omkostninger med stiplet linje er en model og skal bekræftes af bogholderen.',
+    footUpd:'Opdater tallene: eksportér bookinger fra bookingprogrammet til mappen ISTOCHNIKI/zapisi, og skriv til Claude «opdater tallene».',
+    noData:'Der er ingen tal endnu', noDataP:'Åbn denne mappe i Claude, og skriv: «opdater tallene». Claude beregner alt ud fra bookingeksporten. Opdater derefter siden.',
+    err:'Tallene kunne ikke indlæses', errP:'Tjek, at vinduet «Запустить табло» er åbent, og opdater siden.',
+    rep12:'Regnskab for 12 måneder', cLine:'Linje', cYear:'Pr. år, kr.', cMonth:'Pr. måned, kr.', cShare:'% af omsætning ekskl. moms', cBench:'Branchetal',
+    revIn:'Omsætning fra kunder (inkl. moms)', rateDK:'DK-sats', revEx:'Virksomhedens omsætning (ekskl. moms)', ebitda:'EBITDA', pbt:'Resultat før skat',
+    sskat:'− Selskabsskat 22 %', net:'Nettooverskud',
+    line:{raskhodniki:'Forbrugsvarer (gel, lak, voks, engangsartikler)', arenda:'Husleje', zarplaty:'Løn (brutto)', vznosy:'Arbejdsgiverbidrag (ATP, AUB, AES, barsel)', soft:'Software, SMS, hjemmeside, markedsføring', prochie:'Øvrige omkostninger', amortizaciya:'Afskrivninger'},
+    model:'model', fact:'fakta',
+    fotH:'Den vigtigste løftestang er lønandelen.',
+    fotP:'I modellen udgør lønnen {p} af omsætningen ekskl. moms. Den faktiske andel ifølge lønsedlerne og årsrapporten kan afvige betydeligt, og det er oftest den, der skiller en overskudsgivende salon fra en underskudsgivende. Den styres ikke ved at skære i personalet, men gennem belægningen: den samme løn ved flere besøg giver en lavere andel.',
+    beH:'Nulpunktsomsætning',
+    beN:'Faste omkostninger {f} kr. om året. Hver krone fra kunden efterlader {v} øre efter moms og forbrugsvarer. Salonen går i nul ved {y} kr. om året inkl. moms = {m} kr. om måneden. Nu er det {c} — der mangler {r} kr. om måneden til nulpunktet, svarende til ca. {n} besøg.',
+    beP:'Faste omkostninger {f} kr. om året. Hver krone fra kunden efterlader {v} øre efter moms og forbrugsvarer. Salonen går i nul ved {y} kr. om året inkl. moms = {m} kr. om måneden. Nu er det {c} — en sikkerhedsmargin på {r} kr. om måneden, svarende til ca. {n} besøg.',
+    scH:'Hvad ændrer resultatet', scA:'Handling', scP:'Resultat før skat', scB:'Grundlag',
+    sc:{seychas:'Nu', roznica:'Varesalg {p} af behandlinger', arenda:'Husleje {a} → {b} kr./md.', vizity:'+{p} besøg', perezapis:'Genbooking: interval {a} → {b} dage'},
+    scBasis:{seychas:'netto efter skat — {n}', roznica:'ekstra indtægt ved siden af behandlingerne', arenda:'genforhandling eller fremleje af tomme timer', vizity:'flere besøg uden flere medarbejdere', perezapis:'+{n} besøg, kapaciteten er der'},
+    scNote:'Af hver ekstra krone i overskud går 22 øre til selskabsskat.',
+    asH:'Modellens forudsætninger — hvad bogholderen skal bekræfte',
+    as:[['Lønandel.','Hvis lønnen er sat efter branchenormen og ikke efter de faktiske tal, findes det præcise tal i lønsedlen fra Danløn eller Proløn for 12 måneder — det er det første, der bør sættes ind i modellen.'],
+        ['Lejere af arbejdsstationer.','Hvis en del af medarbejderne lejer stol, er deres omsætning ikke salonens; salonen får i stedet en fast leje pr. stol. Det er den største enkeltforudsætning — den ændrer både omsætning og lønandel.'],
+        ['Rabatter og kombitilbud.','Omsætningen er beregnet efter prislisten. De reelle beløb er lavere med rabatter, kombipriser og stamkundepriser.'],
+        ['Husleje med eller uden moms.','Hvis udlejer er frivilligt momsregistreret, kan momsen af huslejen trækkes fra momsen til betaling. Hvis ikke, stiger momsen til betaling.'],
+        ['Ansættelsesform.','Timelønnede — feriepenge 12,5 % til FerieKonto; funktionærer — betalt ferie og 1 % ferietillæg. Det afgør ferielinjen.'],
+        ['Pension efter overenskomst.','Hvis salonen er omfattet af overenskomst, kommer et arbejdsgiverbidrag på 8–12 % af lønnen oveni. I modellen er det sat til nul — det skal tjekkes.']],
+    srcH:'Hvor hver omkostningslinje kommer fra',
+    taxDet:'Skat: hvordan den beregnes, og hvornår den betales',
+    yearH:'Hvad virksomheden betaler på 12 måneder', tTax:'Skat/afgift', tBase:'Grundlag og sats', tSum:'Pr. år, kr.', tFreq:'Hyppighed', tWhose:'Hvis penge er det',
+    tx:{moms:['Moms','25 % på behandlinger. Salgsmoms {o} minus købsmoms ca. {i}','halvårligt (omsætning < 5 mio.)','virksomhedens udgift'],
+        a_skat:['A-skat + AM-bidrag','AM 8 % af brutto + indkomstskat ca. 35 % af resten','månedligt, senest den 10.','medarbejdernes penge — I videresender dem blot'],
+        vznosy:['ATP, AUB, AES, barsel.dk','ATP ca. 198 kr./md. pr. fuldtidsansat + faste bidrag','kvartalsvis','virksomhedens udgift'],
+        ferie:['Feriepenge','12,5 % af bruttolønnen for timelønnede','månedligt til FerieKonto','forpligtelse over for medarbejderen'],
+        selskabsskat:['Selskabsskat','22 % af overskuddet på {b} kr.','aconto i to rater: 20. marts og 20. november','virksomhedens udgift']},
+    tTotal:'I alt gennem virksomheden', tOwn:'heraf egne udgifter — {n}', tNoFerie:'feriepenge indgår ikke i totalen: det er medarbejdernes penge, der er sat til side til ferie',
+    momsH:'Det vigtigste om moms.',
+    momsP:'Kunden betaler {c} kr. for et besøg — men {m} kr. af dem har aldrig været salonens penge. Det er moms, der står på kontoen indtil fristen og giver en illusion om, at der er flere penge, end der er. Reglen er enkel: læg med det samme 20 % af ethvert kundebeløb til side.',
+    calH:'Betalingskalender', cDate:'Frist', cPay:'Betaling', cSum:'Beløb, kr.', cNote:'Bemærkning',
+    cal:{moms:'Moms for {n}. halvår {y}', a_skat:'A-skat og AM-bidrag for {m}', aconto:'Acontoskat, {n}. rate {y}'},
+    calN:{moms:'Halvårlig periode: omsætning under 5 mio. kr.', momsF:'Prognose: forløbne måneder efter bookinger, resten som sidste år', a_skat:'Månedligt senest den 10.', a_skatS:'Den 10. falder i en weekend, fristen rykkes til mandag', aconto:'Halvdelen af den forventede selskabsskat for året'},
+    calPast:'overstået', holidays:'Danske helligdage er ikke medregnet i fristerne: falder en frist på en helligdag, så tjek datoen på skat.dk.',
+    accH:'Hvor mange penge skulle der stå på kontoen på datadagen ({d})',
+    acc:{momsFull:'Moms for {n}. halvår {y}, frist {d}', momsPart:'Moms optjent siden 1. {m}', a_skat:'A-skat og AM-bidrag for {m}', a_skatN:'A-skat og AM-bidrag for {m} (optjent)', aconto:'Selskabsskat, rate til {d}'},
+    accTot:'I alt fremmede penge på kontoen',
+    accP:'Står der mindre end det på kontoen, lever salonen allerede af fremmede penge — og hullet dukker op ved næste betalingsfrist.',
+    doH:'Hvad man gør ved det',
+    doP:['Opret en separat «skattekonto» og overfør hver uge 20 % af omsætningen plus A-skat-beløbet fra lønsedlen. Så bliver momsfristen ikke en overraskelse.',
+         'Et underskud fra tidligere år er ikke tabt: det fremføres til kommende overskudsår og nedsætter selskabsskatten, når overskuddet kommer. Bogholderen bør tjekke, om fremførslen er med — det er en direkte besparelse på op til 22 % af underskuddet.',
+         'Halvårlig momsafregning er en fordel: pengene bliver i driften i op til et halvt år. Men kun hvis de faktisk er lagt til side og ikke brugt.',
+         'Ethvert indkøb til salonen med bilag og moms nedsætter momsen til betaling med 20 % af beløbet — forudsat at bilaget når frem til bogholderiet.'],
+    taxLaw:'Satser og frister følger danske regler for 2026: moms 25 %, halvårlig periode ved omsætning under 5 mio. kr. med frister 1. september og 1. marts; A-skat og AM-bidrag for små arbejdsgivere senest den 10. i den følgende måned; selskabsskat 22 %. De konkrete lønskattebeløb hentes fra lønsedlen i Danløn eller Proløn.',
+    callDet:'Hvem skal hentes tilbage: sådan ringer I',
+    callIntro:'{n}, alle har været her mindst {v} og er ikke set i {d} dage eller mere. Sorteret efter prioritet: deres samlede omsætning i salonen × segmentets vægt (sovende — 1, tabt — 0,5, væk — 0,25). Segmenter: S — sovende 3–6 mdr. ({s}), T — tabt 6–12 mdr. ({p}), V — væk i over et år ({u}).',
+    call:[['Ikke «vi savner dig».','En konkret behandling fra hendes historik og en konkret dato: «Du plejer at få [behandling] hver tredje uge, sidste gang var i april. Din behandler har fået en ledig tid torsdag kl. 14 — skal jeg booke den?»'],
+          ['Egen medarbejder.','Det er den medarbejder, hun kom til, der ringer eller underskriver beskeden. Det fordobler responsen i forhold til en massebesked.'],
+          ['Oppefra og ned, 20 personer om dagen.','Listen er sorteret efter penge. Ikke «ring til alle», men «de første tyve i dag».']],
+    noSmsH:'Uden SMS-samtykke — kun opkald.', noSmsP:'{n} på listen har ikke givet samtykke. En massebesked til dem er et brud på GDPR og de danske markedsføringsregler.',
+    respH:'Respons 15–25 % på 30 dage', respP:'— branchenormen for en sådan kampagne. Det betyder {a}–{b} ud af {n}, altså {x}–{y} kr. i første runde.',
+    sotrH:'Medarbejdere i kroner', sotrS:'{p} · ud fra kundernes bookinger og medarbejdernes lønvilkår',
+    sotrF:{oborot:'medarbejdernes omsætning inkl. moms', oplata:'løn til medarbejderne før skat', vklad:'bliver i salonen, når lønnen er betalt', nalogi:'skat af lønnen (A-skat og AM-bidrag)', moms:'moms i kundernes betalinger'},
+    sotrC:{imya:'Medarbejder', usl:'Vilkår', dni:'Dage', viz:'Besøg', chas:'Timer', oborot:'Omsætning inkl. moms', oplata:'Løn', nalogi:'Skat af løn', ferie:'Feriepenge og ATP', vklad:'Salonens andel', den:'Salonens andel pr. dag', vchas:'Omsætning pr. time'},
+    uslTip:{procent:'{p} til medarbejderen', oklad:'fast løn {o} kr.', arenda:'stoleleje {a} kr.', net:'ikke ansat'},
+    byvshij:'tidligere', neUkaz:'vilkår ikke angivet — 50/50', bezMastera:'Medarbejder ikke angivet',
+    sotrOther:'Ikke behandlere: {n}, fast løn {o} kr. om året',
+    sotrSverka:'Afstemning: efter modellen koster medarbejderne {m} kr. om året, efter kontoudtoget ({p}) {b} kr. Forskellen skyldes forskellige perioder, rabatter (omsætningen er beregnet efter prislisten) og medarbejdere uden bookinger.',
+    sotrNotes:'Omsætningen er beregnet efter salonens prisliste, én behandling til én kunde pr. dag tælles én gang; bookinger på stole uden medarbejdernavn er henført til den medarbejder, de er dubleret med. Lønnen følger vilkårstabellen: andel af omsætningen ekskl. moms eller fast løn. Skat af løn og ATP er de faktiske beløb fra kontoudtoget, fordelt efter løn; feriepenge er 12,5 % af lønnen. «Salonens andel» er omsætningen ekskl. moms minus alt, hvad medarbejderen koster; husleje og øvrige udgifter skal stadig dækkes af dette beløb.',
+    noTime:'Bookingtiderne er endnu ikke hentet fra bookingprogrammet: timerne er beregnet efter behandlingernes varighed i prislisten.',
+    mDet:'{n}: pr. måned', mC:{m:'Måned', dni:'Dage', chas:'Timer', oborot:'Omsætning', oplata:'Løn', vklad:'Salonens andel'},
+    mWeek:'Hvilke ugedage der arbejdes', mTime:'Typisk fra kl. {a} til {b} (ud fra {n} dage med bookingtider)',
+    wd:['Man','Tir','Ons','Tor','Fre','Lør','Søn'],
+    kalH:'Kalender over udførte behandlinger', kalS:'pr. dag: hvor mange behandlinger og for hvor meget · klik på en dag for at se medarbejderne',
+    kalAll:'Alle medarbejdere', kalTot:'I måneden: {u} behandlinger, {o} kr., arbejdsdage {d}', kalU:'beh.', kalDay:'{d}: {u} behandlinger, {o} kr.', kalNone:'Ingen behandlinger denne dag.',
+    whyH:'Hvorfor det er den første handling i planen.', whyP:'Det kræver hverken systemopsætning, ejerbeslutninger eller penge — kun en telefon og en liste. Og det er det eneste, der giver omsætning allerede i denne uge.'
+  }
+};
+function t(k) { return T[LANG][k] !== undefined ? T[LANG][k] : T.ru[k]; }
+function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function n0(x) {               // 1 183 217 (ru) · 1.183.217 (da)
+  var s = Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'da' ? '.' : ' ');
+  return (x < 0 ? '−' : '') + s;
+}
+function pl(n, f) { var a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b >= 2 && b <= 4 ? f[1] : f[2]; }
+function chel(n) { return LANG === 'da' ? n + (n === 1 ? ' person' : ' personer') : n + '\u00a0' + pl(n, ['человек', 'человека', 'человек']); }
+function raz(n) { return LANG === 'da' ? n + (n === 1 ? ' gang' : ' gange') : n + '\u00a0' + pl(n, ['раз', 'раза', 'раз']); }
+function k100(x) { return n0(Math.round(x / 100) * 100); }
+function pct(x, d) { return (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; }
+function dec(x, d) { return x.toFixed(d).replace('.', ','); }
+function dd(iso) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function ddm(iso) { var p = iso.split('-'); return p[2] + '.' + p[1]; }
+function day(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function days(iso) { return Math.round((day(iso) - today()) / 86400000); }
+
+// ── данные ────────────────────────────────────────────────────────────────────
+var D = null, FILTER = 'all', QUERY = '', OBZ = {}, OTZ = {};
+var app = document.getElementById('app');
+
+function load() {
+  fetch('api/dannye', { credentials: 'same-origin', cache: 'no-store' })
+    .then(function (r) {
+      if (r.status === 401) { location.reload(); return null; }
+      if (r.status === 404) { return { pusto: true }; }
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(function (j) {
+      if (!j) return;
+      if (j.pusto) { stateScreen(t('noData'), t('noDataP')); return; }
+      D = j;
+      fetch('api/obzvon', { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+        .then(function (o) { OBZ = o || {};
+          return fetch('api/otzyvy', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); })
+        .then(function (o) { OTZ = o || {}; render(); });
+    })
+    .catch(function () { stateScreen(t('err'), t('errP')); });
+}
+function stateScreen(h, p) {
+  app.innerHTML = topBar(false) + '<div class="state glass"><h1>' + esc(h) + '</h1><p class="muted">' + esc(p) + '</p></div>';
+  bindTop();
+}
+
+// ── шапка ─────────────────────────────────────────────────────────────────────
+function topBar(withData) {
+  var meta = '';
+  if (withData) {
+    var age = -days(D.dannye_na);
+    var ps = D.period.s.split('-'), pp = D.period.po.split('-');
+    meta = '<span class="tag">' + t('dataOn') + ' <b class="num">' + dd(D.dannye_na) + '</b></span>' +
+      '<span class="tag">' + t('period') + ': ' + MES_K[LANG][+ps[1] - 1] + ' ' + ps[0] + ' – ' + MES_K[LANG][+pp[1] - 1] + ' ' + pp[0] + '</span>' +
+      (age > 30 ? '<span class="st warn" title="' + esc(t('staleHelp')) + '">' + t('stale') + '</span>' : '');
+  }
+  return '<header id="top" class="pill">' +
+    '<div class="brand"><span class="logo" aria-hidden="true">' + esc(t('brand').charAt(0)) + '</span><div><div class="brand-t">' + t('brand') + '</div><div class="brand-s">' + t('brandSub') + '</div></div></div>' +
+    '<div class="tools">' + meta +
+      '<div class="seg" role="group" aria-label="Язык / Sprog"><button type="button" data-lang="ru" aria-pressed="' + (LANG === 'ru') + '">RU</button><button type="button" data-lang="da" aria-pressed="' + (LANG === 'da') + '">DA</button></div>' +
+      '<button type="button" class="ibtn" id="theme" title="' + t('theme') + '" aria-label="' + t('theme') + '">◐</button>' +
+      '<button type="button" class="ibtn" id="logout">' + t('logout') + '</button>' +
+    '</div></header>';
+}
+function bindTop() {
+  [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    b.addEventListener('click', function () {
+      LANG = b.getAttribute('data-lang'); document.documentElement.lang = LANG;
+      try { localStorage.setItem('salon-lang', LANG); } catch (e) {}
+      if (D) render(); else load();
+    });
+  });
+  document.getElementById('theme').addEventListener('click', function () {
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var next = cur === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('salon-theme', next); } catch (e) {}
+  });
+  document.getElementById('logout').addEventListener('click', function () {
+    fetch('api/vyhod', { method: 'POST', credentials: 'same-origin' }).then(function () { location.reload(); });
+  });
+}
+
+// ── финансы ───────────────────────────────────────────────────────────────────
+function mesPeriod(a, b) { var x = a.split('-'), y = b.split('-'); return MES_K[LANG][+x[1] - 1] + ' ' + x[0] + ' – ' + MES_K[LANG][+y[1] - 1] + ' ' + y[0]; }
+function profitPlateBank() {
+  var f = D.finansy, b = D.bank, ost = f.iz_100.filter(function (x) { return x.id === 'vladelcu'; })[0].kr;
+  var max = Math.max.apply(null, f.iz_100.map(function (x) { return Math.abs(x.kr); }));
+  var bars = f.iz_100.map(function (x) {
+    var tot = x.id === 'vladelcu', plus = x.id === 'dop_dohody';
+    var val = plus ? -x.kr : x.kr;
+    return '<div class="bar' + (tot ? ' tot' + (x.kr < 0 ? ' neg' : '') : (x.id === 'zarplaty_vznosy' ? ' big' : '') + (plus ? ' plus' : '')) + '"><span>' + esc(t('i100B')[x.id]) + '</span>' +
+      '<span class="t">' + (tot ? '' : '<i style="width:' + Math.round(Math.abs(x.kr) / max * 100) + '%"></i>') + '</span>' +
+      '<span class="v">' + ((tot && x.kr > 0) || plus ? '+' : '') + dec(val, 2).replace('-', '−') + ' kr</span></div>';
+  }).join('');
+  var nedel = b.saldo.nedel, sv = b.svobodnye;
+  var nedelF = sv && nedel != null && b.saldo.posledn > 0 ? nedel * sv.svobodnye / b.saldo.posledn : null;
+  return '<article class="glass" aria-labelledby="h-profit">' +
+    '<div class="plate-h"><div><h3 id="h-profit">' + t('profitTB') + '</h3><div class="sub">' + fill(t('profitSB'), { p: mesPeriod(b.okno.s, b.okno.po) }) + '</div></div><span class="st ' + (f.chistaya < 0 ? 'bad' : 'ok') + '">' + (f.chistaya < 0 ? t('loss') : t('ok')) + '</span></div>' +
+    '<div class="two"><div>' +
+      '<div class="duo"><div><div class="hero money">' + dec(f.sotrudnikam_so_100, 1) + '<small>kr</small></div><div class="muted">' + t('staffH') + '</div></div>' +
+      '<div><div class="hero ' + (ost < 0 ? 'neg' : '') + '">' + dec(Math.abs(ost), 1) + '<small>kr</small></div><div class="muted">' + t(ost < 0 ? 'leftHneg' : 'leftH') + '</div></div></div>' +
+      '<div class="facts">' +
+        '<div class="fact"><div class="fv">' + k100(f.vyruchka_s_moms) + '<small> kr</small></div><div class="fl">' + t('revenueB') + '</div></div>' +
+        '<div class="fact"><div class="fv' + (f.zarplaty_dolya > 0.55 ? ' bad' : '') + '">' + dec(f.zarplaty_dolya * 100, 1) + '<small> %</small></div><div class="fl">' + t('staffShare') + '</div></div>' +
+        (sv ? '<div class="fact"><div class="fv' + (sv.svobodnye < 0 ? ' bad' : sv.svobodnye < 50000 ? ' warn' : '') + '">' + n0(k100v(sv.svobodnye)) + '<small> kr</small></div><div class="fl"><b>' + fill(t('svobH'), { d: dd(sv.data) }) + '</b><br>' + fill(t('svobL'), { s: n0(sv.saldo), c: n0(k100v(sv.chuzhie)) }) + '</div></div>'
+            : '<div class="fact"><div class="fv' + (nedel != null && nedel < 4 ? ' bad' : '') + '">' + n0(b.saldo.posledn) + '<small> kr</small></div><div class="fl">' + fill(t('cashNow'), { d: dd(b.saldo.posledn_data), x: k100(b.saldo.nachalo) }) + '</div></div>') +
+      '</div>' +
+      (sv && sv.svobodnye < 0 ? '<p class="note alarm">' + t('svobNeg') + ' ' + fill(t('cashYear'), { x: k100(b.saldo.nachalo) }) + '</p>'
+        : sv ? '<p class="note' + (nedelF < 4 ? ' alarm' : '') + '">' + fill(t('runwayF'), { n: dec(nedelF, 1) }) + '</p>'
+        : nedel != null ? '<p class="note' + (nedel < 4 ? ' alarm' : '') + '">' + fill(t('runway'), { n: dec(nedel, 1) }) + '</p>' : '') +
+      '</div>' +
+      '<div class="bars" aria-label="' + esc(t('profitTB')) + '">' + bars + '</div>' +
+    '</div>' +
+    '<button type="button" class="more" data-open="money">' + t('fullReport') + ' →</button>' +
+  '</article>';
+}
+// ── Главное: четыре числа с нормой и действием при «красном» ──
+function glavnoePlate() {
+  var f = D.finansy, b = D.bank, G = t('gl');
+  if (!b) return '';
+  var ost = f.iz_100.filter(function (x) { return x.id === 'vladelcu'; })[0].kr;
+  var arenda = f.stroki.filter(function (x) { return x.id === 'arenda'; })[0];
+  var sv = b.svobodnye, nedel = b.saldo.nedel;
+  var ned = sv && b.saldo.posledn > 0 ? Math.max(0, nedel * sv.svobodnye / b.saldo.posledn) : nedel;
+  var tile = function (lvl, val, unit, label, norm, act) {
+    return '<div class="gl-t ' + lvl + '"><div class="fv' + (lvl === 'bad' ? ' bad' : lvl === 'warn' ? ' warn' : '') + '">' + val + '<small> ' + unit + '</small></div>' +
+      '<div class="fl"><b>' + label + '</b><br>' + norm + '</div>' + (lvl === 'ok' ? '' : '<p class="gl-a">→ ' + act + '</p>') + '</div>';
+  };
+  var zp = f.zarplaty_dolya, ar = arenda ? arenda.dolya : null;
+  var g = {}; (D.nalogi.god || []).forEach(function (x) { g[x.id] = x.summa || 0; });
+  var k = b.prihod.klienty ? 1000 / b.prihod.klienty : 0;
+  var n1000 = [Math.round(g.moms * k), Math.round(g.a_skat * k), Math.round(((g.vznosy || 0) + (g.selskabsskat || 0)) * k)];
+  return '<article class="glass gl" aria-labelledby="h-gl">' +
+    '<div class="plate-h"><div><h3 id="h-gl">' + G.h + '</h3><div class="sub">' + fill(G.s, { d: dd(b.saldo.posledn_data) }) + '</div></div></div>' +
+    '<div class="gl-g">' +
+      tile(ned < 4 ? 'bad' : ned < 8 ? 'warn' : 'ok', dec(ned, 1), G.ned, fill(G.denL, { d: dd(b.saldo.posledn_data) }), G.denN, G.denA) +
+      tile(ost < 0 ? 'bad' : ost < 8 ? 'warn' : 'ok', (ost < 0 ? '−' : '+') + dec(Math.abs(ost), 1), 'kr', G.ostL, G.ostN,
+        fill(G.ostA, { s: dec(f.sotrudnikam_so_100, 0), a: dec((f.iz_100.filter(function (x) { return x.id === 'arenda'; })[0] || { kr: 0 }).kr, 0) })) +
+      tile(zp > 0.55 ? 'bad' : zp > 0.5 ? 'warn' : 'ok', dec(zp * 100, 0), '%', G.zpL, G.zpN, G.zpA) +
+      (ar == null ? '' : tile(ar > 0.15 ? 'bad' : ar > 0.12 ? 'warn' : 'ok', dec(ar * 100, 0), '%', G.arL, G.arN, G.arA)) +
+    '</div>' +
+    '<div class="gl-n"><b>' + G.nH + '</b>' +
+      '<span><i>' + n1000[0] + ' kr</i> ' + G.n1 + '</span><span><i>' + n1000[1] + ' kr</i> ' + G.n2 + '</span><span><i>' + n1000[2] + ' kr</i> ' + G.n3 + '</span></div>' +
+  '</article>';
+}
+// ── Рейтинг мастеров за последний полный месяц: салону за рабочий день ──
+function rejtingPlate() {
+  var S = D.sotrudniki, R = t('rk');
+  var mes = S.mesyacy[S.mesyacy.length - 1], pred = S.mesyacy[S.mesyacy.length - 2];
+  var pm = function (m, mm) { return (m.po_mesyacam || []).filter(function (x) { return x.m === mm; })[0]; };
+  var rows = S.mastera.filter(function (m) { return !m.byvshij && m.tip !== 'net' && m.imya !== 'Мастер не указан'; })
+    .map(function (m) {
+      var a = pm(m, mes), p = pm(m, pred);
+      if (!a || !a.dni) return null;
+      return { m: m, v: a.vklad / a.dni, d: a.dni, p: p && p.dni ? p.vklad / p.dni : null, malo: a.dni < 5 };
+    }).filter(Boolean).sort(function (x, y) { return (x.malo - y.malo) || (y.v - x.v); });
+  if (!rows.length) return '';
+  var ok = rows.filter(function (r) { return !r.malo; }).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; });
+  var med = ok.length ? (ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2) : null;
+  var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.v, r.p || 0); }).concat([1]));
+  var x = function (v) { return Math.max(0, Math.min(100, v / max * 100)); };
+  var mx = mes.split('-');
+  var body = rows.map(function (r) {
+    var trend = r.p == null ? '' : r.v >= r.p ? '<span class="up">▲</span>' : '<span class="dn">▼</span>';
+    return '<div class="rk-r' + (r.malo ? ' malo' : '') + '"><span class="rk-n">' + esc(mName(r.m.imya)) + (r.m.tip !== 'procent' ? ' <span class="segtag">' + esc(uslText(r.m)) + '</span>' : '') + '</span>' +
+      '<span class="rk-t"><i style="width:' + x(r.v) + '%"></i>' + (r.p != null ? '<b class="rk-p" style="left:' + x(r.p) + '%" title="' + esc(fill(R.pT, { v: n0(Math.round(r.p)) })) + '"></b>' : '') + '</span>' +
+      '<span class="rk-v">' + n0(Math.round(r.v)) + ' ' + trend + '</span><span class="rk-d">' + fill(R.dni, { n: r.d }) + (r.malo ? ' · ' + R.malo : '') + '</span></div>';
+  }).join('');
+  return '<article class="glass" aria-labelledby="h-rk">' +
+    '<div class="plate-h"><div><h3 id="h-rk">' + fill(R.h, { m: MES[LANG][+mx[1] - 1] + ' ' + mx[0] }) + '</h3><div class="sub">' + R.s + '</div></div><span class="st info">' + R.own + '</span></div>' +
+    '<div class="rk" style="--med:' + (med == null ? -10 : x(med)) + '%">' + body + '</div>' +
+    '<p class="note">' + fill(R.leg, { m: med == null ? '—' : n0(Math.round(med)) }) + '</p>' +
+  '</article>';
+}
+function mesPredl(m) { return ['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'][m - 1]; }
+var STAT_DA = {zarplata:'Løn udbetalt', a_skat:'A-skat og AM-bidrag', feriepenge:'Feriepenge', atp:'ATP', arenda:'Husleje', moms:'Moms', nalog_pribyl:'Selskabsskat', vladelcy:'Til ejerne', raskhodniki:'Forbrugsvarer og varer', elektro:'El og varme', svyaz:'Telefon og internet', strahovki:'Forsikringer', soft:'Software, hjemmeside, reklame', buhgalter:'Bogholder og konsulenter', koda:'Musik i salonen (KODA)', obuchenie:'Uddannelse', bank:'Bank og gebyrer', prochee:'Øvrigt'};
+function statName(id, ru) { return LANG === 'da' && STAT_DA[id] ? STAT_DA[id] : ru; }
+function prognozCard(p) {
+  return '<div class="pane prog"><h4>' + fill(t('progH'), { m: (LANG === 'da' ? MES.da[p.mes - 1] : mesPredl(p.mes)) + ' ' + p.god }) + '</h4>' +
+    p.punkty.map(function (x) { return '<div class="pay"><span class="d" aria-hidden="true">' + (x.regulyarno ? '●' : '◆') + '</span><span>' + esc(statName(x.id, x.nazvanie)) + '</span><span class="a">' + n0(x.summa) + '</span></div>'; }).join('') +
+    '<div class="pay sum"><span class="d"></span><span>' + t('progTot') + '</span><span class="a">' + n0(p.itogo) + '</span></div></div>';
+}
+function rasPlate() {
+  var b = D.bank;
+  var thMes = b.mesyacy.map(function (m) { var x = m.split('-'); return '<th>' + MES_K[LANG][+x[1] - 1] + '<br><small>' + x[0].slice(2) + '</small></th>'; }).join('');
+  var tys = function (v) { return v > 0.5 ? dec(v / 1000, 1) : '<span class="nil">·</span>'; };
+  var rows = '', last = '';
+  b.stati.forEach(function (s) {
+    if (s.gruppa !== last) { rows += '<tr class="grp"><td class="l" colspan="' + (b.mesyacy.length + 3) + '">' + esc(t('grp')[s.gruppa] || s.gruppa) + '</td></tr>'; last = s.gruppa; }
+    rows += '<tr><td class="l">' + esc(statName(s.id, s.nazvanie)) + '</td><td class="l small muted">' + esc(t('freq')[s.chastota] || '') + '</td>' +
+      s.po_mesyacam.map(function (v) { return '<td>' + tys(v) + '</td>'; }).join('') + '<td><b>' + k100(s.god) + '</b></td></tr>';
+  });
+  var line = function (label, arr, tot, cls) { return '<tr class="' + cls + '"><td class="l" colspan="2">' + label + '</td>' + arr.map(function (v) { return '<td>' + (v == null ? '—' : dec(v / 1000, 1)) + '</td>'; }).join('') + '<td>' + (tot == null ? '' : '<b>' + k100(tot) + '</b>') + '</td></tr>'; };
+  var inOther = b.prihod.po_mesyacam.map(function (v, i) { return v - b.prihod.klienty_po_mesyacam[i]; });
+  var foot = line(t('rowsTot'), b.rashod_po_mesyacam, b.rashod_po_mesyacam.reduce(function (a, c) { return a + c; }, 0), 'sum') +
+    line(t('rowsIn'), b.prihod.klienty_po_mesyacam, b.prihod.klienty, 'inc') +
+    line(t('rowsInOther'), inOther, b.prihod.prochie, 'inc') +
+    line(t('rowsSaldo'), b.saldo.po_mesyacam, null, 'saldo');
+  return '<article class="glass" aria-labelledby="h-ras" style="margin-top:var(--gap)">' +
+    '<div class="plate-h"><div><h3 id="h-ras">' + t('rasH') + '</h3><div class="sub">' + fill(t('rasS'), { p: mesPeriod(b.okno.s, b.okno.po) }) + '</div></div></div>' +
+    '<div class="progs">' + b.prognoz.map(prognozCard).join('') + '</div>' +
+    '<p class="note">' + fill(t('progNote'), { d: dd(b.po) }) + '</p>' +
+    '<div class="tablewrap ras"><table><thead><tr><th class="l">' + t('colStat') + '</th><th class="l">' + t('colFreq') + '</th>' + thMes + '<th>' + t('colYear') + '</th></tr></thead><tbody>' + rows + foot + '</tbody></table></div>' +
+  '</article>';
+}
+function profitPlate() {
+  if (D.finansy.istochnik === 'bank' && D.bank) return profitPlateBank();
+  var f = D.finansy, be = f.bezubytochnost;
+  var stt = f.chistaya < 0 ? ['bad', t('loss')] : f.marzha < 0.08 ? ['warn', t('thin')] : ['ok', t('ok')];
+  var max = Math.max.apply(null, f.iz_100.map(function (x) { return Math.abs(x.kr); }));
+  var bars = f.iz_100.map(function (x) {
+    var tot = x.id === 'vladelcu';
+    return '<div class="bar' + (tot ? ' tot' + (x.kr < 0 ? ' neg' : '') : (x.id === 'zarplaty_vznosy' ? ' big' : '')) + '"><span>' + esc(t('i100')[x.id]) + '</span>' +
+      '<span class="t">' + (tot ? '' : '<i style="width:' + Math.round(Math.abs(x.kr) / max * 100) + '%"></i>') + '</span>' +
+      '<span class="v">' + (tot && x.kr > 0 ? '+' : '') + dec(x.kr, 2).replace('-', '−') + ' kr</span></div>';
+  }).join('');
+  var reserve = be.zapas_mes >= 0
+    ? '<div class="fact"><div class="fv warn">' + n0(k100v(be.zapas_mes)) + '<small> ' + t('perMonth') + '</small></div><div class="fl">' + fill(t('reserve'), { n: be.zapas_vizitov }) + '</div></div>'
+    : '<div class="fact"><div class="fv bad">' + n0(k100v(be.zapas_mes)) + '<small> ' + t('perMonth') + '</small></div><div class="fl">' + fill(t('reserveNeg'), { n: Math.abs(be.zapas_vizitov) }) + '</div></div>';
+  return '<article class="glass" aria-labelledby="h-profit">' +
+    '<div class="plate-h"><div><h3 id="h-profit">' + t('profitT') + '</h3><div class="sub">' + t('profitS') + '</div></div><span class="st ' + stt[0] + '">' + stt[1] + '</span></div>' +
+    '<div class="two"><div>' +
+      '<div class="hero ' + (f.chistaya < 0 ? 'neg' : 'money') + '">' + k100(f.chistaya) + '<small>kr</small></div>' +
+      '<div class="muted" style="margin-top:6px">' + t(f.chistaya < 0 ? 'lossYear' : 'netYear') + '</div>' +
+      '<div class="facts">' +
+        '<div class="fact"><div class="fv">' + k100(f.vyruchka_s_moms) + '<small> kr</small></div><div class="fl">' + t('revenue') + '</div></div>' +
+        '<div class="fact"><div class="fv' + (f.marzha < 0 ? ' bad' : '') + '">' + dec(f.marzha * 100, 1).replace('-', '−') + '<small> %</small></div><div class="fl">' + t('margin') + '</div></div>' +
+        reserve +
+      '</div></div>' +
+      '<div class="bars" aria-label="' + esc(t('profitS')) + '">' + bars + '</div>' +
+    '</div>' +
+    '<button type="button" class="more" data-open="money">' + t('fullReport') + ' →</button>' +
+  '</article>';
+}
+function k100v(x) { return Math.round(x / 100) * 100; }
+
+function upcoming() {
+  return D.nalogi.kalendar.filter(function (k) { return days(k.data) >= 0; });
+}
+function calName(k) {
+  if (k.id === 'moms') return fill(t('cal').moms, { n: k.pol, y: k.god });
+  if (k.id === 'a_skat') return fill(t('cal').a_skat, { m: MES[LANG][k.mes - 1] });
+  return fill(t('cal').aconto, { n: k.nomer, y: k.god });
+}
+function taxPlate() {
+  var n = D.nalogi, up = upcoming(), first = up[0];
+  var chip = '';
+  if (first) {
+    var dn = days(first.data);
+    chip = '<span class="st ' + (dn <= 14 ? 'bad' : 'warn') + '">' + (dn === 0 ? t('today') : LANG === 'da' && dn === 1 ? 'om 1 dag' : fill(t('in'), { n: dn })) + '</span>';
+  }
+  var big = first
+    ? '<div class="hero">' + n0(first.summa) + '<small>kr</small></div><div class="muted" style="margin-top:6px">' + esc(calName(first)) + ' · ' + t('deadline') + ' <b class="num">' + dd(first.data) + '</b>' + (first.prognoz ? ' · ' + t('forecast') : '') + '</div>'
+    : '';
+  var pays = up.slice(first ? 1 : 0, 4).map(function (k) {
+    return '<div class="pay"><span class="d">' + ddm(k.data) + '</span><span>' + esc(calName(k)) + (k.prognoz ? ' · ' + t('forecast') : '') + '</span><span class="a">' + n0(k.summa) + '</span></div>';
+  }).join('');
+  return '<article class="glass" aria-labelledby="h-tax">' +
+    '<div class="plate-h"><div><h3 id="h-tax">' + t('taxT') + '</h3><div class="sub">' + t('taxS') + '</div></div>' + chip + '</div>' + big +
+    '<div class="facts">' +
+      (D.bank && D.bank.svobodnye
+        ? '<div class="fact"><div class="fv warn">≈' + n0(k100v(D.bank.svobodnye.chuzhie)) + '<small> kr</small></div><div class="fl">' + fill(t('chuzhieL'), { d: dd(D.bank.svobodnye.data) }) + '</div></div>'
+        : '<div class="fact"><div class="fv warn">≈' + n0(n.na_schetu_itogo) + '<small> kr</small></div><div class="fl">' + t('onAccount') + '</div></div>') +
+      '<div class="fact"><div class="fv">' + k100(n.vsego) + '<small> kr</small></div><div class="fl">' + fill(t('toState'), { p: pct(n.dolya_vyruchki, 0) }) + '</div></div>' +
+    '</div>' +
+    '<div class="pays">' + pays + '</div>' +
+    '<button type="button" class="more" data-open="tax">' + t('allTaxes') + ' →</button>' +
+  '</article>';
+}
+
+// ── кого разбудить ────────────────────────────────────────────────────────────
+// ── Отзывы: Google и Trustpilot (снимок раз в неделю) ──
+function otzPlate() {
+  var O = t('oz'), keys = ['google', 'trustpilot'].filter(function (k) { return OTZ[k]; });
+  if (!keys.length) return '';
+  var card = function (k) {
+    var x = OTZ[k], h = x.istoriya || [], p = h.length > 1 ? h[h.length - 2] : null;
+    var dn = p ? x.otzyvov - p.n : null, dr = p ? x.rejting - p.r : null;
+    var dney = p ? Math.max(1, Math.round((day(x.snyato) - day(p.d)) / 86400000)) : null;
+    var vMes = dn != null ? dn / dney * 30 : null;
+    var lvl = x.rejting < 4.3 ? 'bad' : (vMes != null && vMes < 6) || x.rejting < 4.6 ? 'warn' : 'ok';
+    var stale = days(x.snyato) < -10;
+    return '<div class="gl-t ' + lvl + '"><div class="fv' + (lvl === 'bad' ? ' bad' : '') + '">' + dec(x.rejting, 1) + '<small> ★ · ' + x.otzyvov + ' ' + O.otz + '</small></div>' +
+      '<div class="fl"><b>' + O.name[k] + '</b>' + (p ? '<br>' + fill(O.delta, { n: (dn >= 0 ? '+' : '') + dn, r: (dr >= 0 ? '+' : '−') + dec(Math.abs(dr), 1), d: dd(p.d), m: dec(vMes, 1) }) : '') +
+      (x.poslednij ? '<br>' + fill(O.posl, { d: dd(x.poslednij) }) : '') + '<br>' + O.norm + '</div>' +
+      (lvl === 'ok' ? '' : '<p class="gl-a">→ ' + O.act + '</p>') +
+      '<p class="zv-s">' + fill(stale ? O.staroe : O.snyato, { d: dd(x.snyato) }) + ' · <a href="' + esc(x.adres) + '" target="_blank" rel="noopener">' + O.otkryt + '</a></p></div>';
+  };
+  return '<article class="glass gl" aria-labelledby="h-oz"><div class="plate-h"><div><h3 id="h-oz">' + O.h + '</h3><div class="sub">' + O.s + '</div></div></div>' +
+    '<div class="gl-g">' + keys.map(card).join('') + '</div></article>';
+}
+// ── Двадцать на сегодня: кнопки результата, счётчик, контрольная группа ──
+var ZV_N = 20;
+function zvKontrol(no) {                 // каждый десятый — контрольная группа, не звоним (решение по номеру, не меняется)
+  var h = 0; String(no).split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 1000003; });
+  return h % 10 === 0;
+}
+function isoDen() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function zvSpisok() {
+  var seg = isoDen(), out = [], gotov = [];
+  D.razbudit.spisok.forEach(function (c) {
+    if (zvKontrol(c.no)) return;
+    var o = OBZ[c.no];
+    if (o && o.d === seg) { gotov.push(c); return; }
+    if (o && (o.i !== 'ne_otvetila' || days(o.d) > -7)) return;   // записалась/отказ — больше не зовём; не ответила — снова через 7 дней
+    out.push(c);
+  });
+  return gotov.concat(out.slice(0, Math.max(0, ZV_N - gotov.length)));
+}
+function zvPlate() {
+  var Z = t('zv'), seg = isoDen(), sp = zvSpisok();
+  var sdelano = sp.filter(function (c) { return OBZ[c.no] && OBZ[c.no].d === seg; }).length;
+  var vsego = { zapisalas: 0, otkaz: 0, ne_otvetila: 0 };
+  Object.keys(OBZ).forEach(function (k) { if (vsego[OBZ[k].i] != null) vsego[OBZ[k].i]++; });
+  var kontrol = D.razbudit.spisok.filter(function (c) { return zvKontrol(c.no); }).length;
+  var rows = sp.map(function (c) {
+    var o = OBZ[c.no], seg2 = o && o.d === seg;
+    var btn = function (i) { return '<button type="button" class="zv-b ' + i + '" data-zv="' + esc(c.no) + '" data-i="' + i + '">' + Z.b[i] + '</button>'; };
+    return '<div class="zv-r' + (seg2 ? ' done ' + o.i : '') + '"><div class="zv-k"><b>' + esc(c.n) + '</b> <span class="muted">· ' + esc(c.master) + '</span>' +
+      '<div class="zv-s">' + esc(c.usluga) + ' · ' + fill(Z.ritm, { n: c.net_dney, c: c.cikl }) + ' · ' + (c.sms === 'Ja' ? Z.sms : Z.tolkoZv) + '</div></div>' +
+      '<div class="zv-a">' + (seg2 ? '<span class="zv-i">' + Z.b[o.i] + '</span><button type="button" class="zv-b sbros" data-zv="' + esc(c.no) + '" data-i="sbros">' + Z.otmena + '</button>'
+        : btn('zapisalas') + btn('otkaz') + btn('ne_otvetila')) + '</div></div>';
+  }).join('');
+  return '<article class="glass" aria-labelledby="h-zv">' +
+    '<div class="plate-h"><div><h3 id="h-zv">' + Z.h + '</h3><div class="sub">' + Z.s + '</div></div>' +
+      '<span class="st ' + (sdelano >= sp.length && sp.length ? 'ok' : 'info') + '">' + fill(Z.cnt, { a: sdelano, b: sp.length }) + '</span></div>' +
+    '<div class="zv">' + (rows || '<p class="muted">' + Z.pusto + '</p>') + '</div>' +
+    '<div class="gl-n"><b>' + Z.itH + '</b><span><i>' + vsego.zapisalas + '</i> ' + Z.b.zapisalas.toLowerCase() + '</span><span><i>' + vsego.otkaz + '</i> ' + Z.b.otkaz.toLowerCase() + '</span><span><i>' + vsego.ne_otvetila + '</i> ' + Z.b.ne_otvetila.toLowerCase() + '</span></div>' +
+    '<p class="note">' + fill(Z.kontrol, { n: kontrol }) + '</p>' +
+  '</article>';
+}
+function zvBind() {
+  [].forEach.call(document.querySelectorAll('[data-zv]'), function (b) {
+    b.addEventListener('click', function () {
+      var no = b.getAttribute('data-zv'), i = b.getAttribute('data-i');
+      [].forEach.call(document.querySelectorAll('[data-zv="' + no + '"]'), function (x) { x.disabled = true; });
+      fetch('api/obzvon', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ no: no, itog: i }) })
+        .then(function (r) { if (r.status === 401) { location.reload(); return; } if (!r.ok) throw new Error(r.status);
+          if (i === 'sbros') delete OBZ[no]; else OBZ[no] = { i: i, d: isoDen() };
+          var el = document.getElementById('zv-box'); el.innerHTML = zvPlate(); zvBind(); })
+        .catch(function () { alert(t('zv').oshibka); [].forEach.call(document.querySelectorAll('[data-zv="' + no + '"]'), function (x) { x.disabled = false; }); });
+    });
+  });
+}
+function wbRows() {
+  var q = QUERY.trim().toLowerCase();
+  var rows = D.razbudit.spisok.map(function (c, i) { return [i + 1, c]; }).filter(function (p) {
+    var c = p[1];
+    return (FILTER === 'all' || c.seg === FILTER) && (!q || c.n.toLowerCase().indexOf(q) >= 0);
+  });
+  if (!rows.length) return '<tr><td colspan="11" class="empty">' + t('none') + '</td></tr>';
+  return rows.map(function (p) {
+    var c = p[1], over = c.cikl ? c.net_dney / c.cikl : 0;
+    var fl = over >= 6 ? 'bad' : over >= 3 ? 'warn' : 'ok';
+    return '<tr><td>' + p[0] + '</td><td class="l"><b>' + esc(c.n) + '</b></td><td class="l"><span class="segtag">' + t('segName')[c.seg] + '</span></td>' +
+      '<td>' + c.viz + '</td><td>' + c.cikl + '</td><td>' + c.net_dney + '<span class="over ' + fl + '" aria-hidden="true"></span></td>' +
+      '<td>' + n0(c.chek) + '</td><td>' + n0(c.prinesla) + '</td><td class="l">' + esc(c.master) + '</td>' +
+      '<td class="l">' + (c.sms === 'Ja' ? t('yes') : c.sms === 'Nej' ? t('no') : '—') + '</td><td class="l w">' + esc(c.usluga) + '</td></tr>';
+  }).join('');
+}
+function wbPlate() {
+  var r = D.razbudit, s = r.segmenty;
+  var a = Math.round(r.vsego * r.otklik[0]), b = Math.round(r.vsego * r.otklik[1]);
+  var col = t('col');
+  var fbtn = function (id, label, cnt) { return '<button type="button" data-f="' + id + '" aria-pressed="' + (FILTER === id) + '">' + label + (cnt != null ? ' · ' + cnt : '') + '</button>'; };
+  return '<article class="glass" aria-labelledby="h-wb">' +
+    '<div class="plate-h"><div><h3 id="h-wb">' + t('wbS') + '</h3></div><button type="button" class="more ghost" style="margin:0" data-open="call">' + t('howCall') + '</button></div>' +
+    '<div class="hero money">' + k100(r.potencial) + '<small>kr</small></div>' +
+    '<div class="muted" style="margin-top:6px">' + t('ifOnce') + '</div>' +
+    '<div class="facts">' +
+      '<div class="fact"><div class="fv">' + r.sms_da + '</div><div class="fl">' + t('smsYes') + '</div></div>' +
+      '<div class="fact"><div class="fv">' + r.s_email + '</div><div class="fl">' + t('withEmail') + '</div></div>' +
+      '<div class="fact"><div class="fv">' + k100(r.prinesli) + '<small> kr</small></div><div class="fl">' + t('brought') + '</div></div>' +
+      '<div class="fact"><div class="fv">' + a + '–' + b + '</div><div class="fl">' + fill(t('expected'), { a: a, b: b }) + '</div></div>' +
+    '</div>' +
+    '<div class="filters"><div class="seg" role="group" aria-label="' + t('col').seg + '">' +
+      fbtn('all', t('all'), r.vsego) + fbtn('S', t('segS'), s.S) + fbtn('P', t('segP'), s.P) + fbtn('U', t('segU'), s.U) +
+    '</div><input class="search" id="q" type="search" placeholder="' + t('search') + '" aria-label="' + t('search') + '" value="' + esc(QUERY) + '"></div>' +
+    '<div class="tablewrap"><table><thead><tr><th>' + col.n + '</th><th class="l">' + col.klient + '</th><th class="l">' + col.seg + '</th><th>' + col.viz + '</th><th>' + col.cikl + '</th><th>' + col.net + '</th><th>' + col.chek + '</th><th>' + col.prinesla + '</th><th class="l">' + col.master + '</th><th class="l">' + col.sms + '</th><th class="l">' + col.usluga + '</th></tr></thead>' +
+    '<tbody id="wb-rows">' + wbRows() + '</tbody></table></div>' +
+    '<p class="note">' + t('csv') + '</p>' +
+  '</article>';
+}
+
+// ── страница ──────────────────────────────────────────────────────────────────
+function render() {
+  document.documentElement.lang = LANG;
+  var f = D.finansy;
+  var warn = D.preduprezhdeniya && D.preduprezhdeniya.length
+    ? '<div class="banner pane"><details><summary>' + t('warnings') + ': ' + D.preduprezhdeniya.length + '</summary><ul>' +
+      D.preduprezhdeniya.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></details></div>'
+    : '';
+  var src = D.istochniki.map(function (s) { return esc(s.fajl) + ' (' + dd(s.vygruzhen.slice(0, 10)) + ')'; }).join(', ');
+  app.innerHTML = topBar(true) + warn +
+    '<section class="sec" aria-labelledby="h-fin"><div class="sec-h"><h2 id="h-fin">' + t('finances') + '</h2>' +
+      '<span class="st ' + (f.zatraty_fakt ? 'ok' : 'warn') + '">' + (f.istochnik === 'bank' ? fill(t('bankSrc'), { s: dd(D.bank.s), p: dd(D.bank.po) }) : f.zatraty_fakt ? t('factChip') : t('modelChip')) + '</span></div>' +
+      glavnoePlate() + '<div class="grid">' + profitPlate() + taxPlate() + '</div>' + (D.bank ? rasPlate() : '') + '</section>' +
+    (D.sotrudniki ? '<section class="sec" aria-labelledby="h-sotr2"><div class="sec-h"><h2 id="h-sotr2">' + t('sotrH') + '</h2></div>' + rejtingPlate() + sotrPlate() + kalPlate() + '</section>' : '') +
+    '<section class="sec" aria-labelledby="h-cl"><div class="sec-h"><h2 id="h-cl">' + t('clientsH') + '</h2>' +
+      '<span class="st info">' + fill(t('people'), { n: chel(D.razbudit.vsego) }) + '</span></div>' + otzPlate() + '<div id="zv-box">' + zvPlate() + '</div>' + wbPlate() + '</section>' +
+    '<footer class="foot pane"><p>' + fill(t('footCalc'), { d: dd(D.sozdano.slice(0, 10)) }) + ' ' + src + '.</p><p>' + t('footHow') + '</p><p>' + t('footUpd') + '</p></footer>';
+  bindTop();
+  zvBind();
+  [].forEach.call(document.querySelectorAll('[data-open]'), function (b) {
+    b.addEventListener('click', function () { openSheet(b.getAttribute('data-open'), b); });
+  });
+  [].forEach.call(document.querySelectorAll('[data-f]'), function (b) {
+    b.addEventListener('click', function () {
+      FILTER = b.getAttribute('data-f');
+      [].forEach.call(document.querySelectorAll('[data-f]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.getElementById('wb-rows').innerHTML = wbRows();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function (e) {
+    QUERY = e.target.value; document.getElementById('wb-rows').innerHTML = wbRows();
+  });
+  bindSotr();
+}
+
+
+// ── сотрудники в деньгах ──────────────────────────────────────────────────────
+var KAL_M = null, KAL_MASTER = '';
+function mName(n) { return n === 'Мастер не указан' ? t('bezMastera') : n; }
+function uslText(m) {
+  var U = t('uslTip');
+  if (m.tip === 'procent') return fill(U.procent, { p: pct(m.dolya, 0) + (m.dolya_brovi ? ' / ' + pct(m.dolya_brovi, 0) : '') });
+  if (m.tip === 'oklad') return fill(U.oklad, { o: n0(m.oklad) });
+  if (m.tip === 'arenda') return fill(U.arenda, { a: n0(m.arenda_v_mesyac) });
+  return U.net;
+}
+function sotrPlate() {
+  var S = D.sotrudniki, C = t('sotrC'), F = t('sotrF'), it = S.itogo;
+  var rows = S.mastera.map(function (m, i) {
+    var tag = (m.byvshij ? ' <span class="segtag">' + t('byvshij') + '</span>' : '') + (!m.usloviya_ukazany ? ' <span class="segtag" title="' + esc(t('neUkaz')) + '">?</span>' : '');
+    return '<tr class="click" data-m="' + i + '" tabindex="0"><td class="l"><b>' + esc(mName(m.imya)) + '</b>' + tag + '</td><td class="l small">' + esc(uslText(m)) + '</td>' +
+      '<td>' + m.dni + '</td><td>' + m.vizity + '</td><td>' + n0(Math.round(m.chasov)) + '</td><td>' + n0(m.oborot_s_moms) + '</td>' +
+      '<td>' + (m.oplata ? n0(m.oplata) : '—') + '</td><td>' + (m.nalogi_iz_zp ? n0(m.nalogi_iz_zp) : '—') + '</td><td>' + ((m.ferie + m.atp) ? n0(m.ferie + m.atp) : '—') + '</td>' +
+      '<td class="' + (m.vklad < 0 ? 'neg' : '') + '"><b>' + n0(m.vklad) + '</b></td><td>' + n0(m.vklad_na_den) + '</td><td>' + (m.oborot_na_chas ? n0(m.oborot_na_chas) : '—') + '</td></tr>';
+  }).join('');
+  var nm = S.ne_mastera.map(function (x) { return fill(t('sotrOther'), { n: x.imya, o: n0(x.oplata) }); }).join(' · ');
+  var sv = S.sverka_bank;
+  return '<article class="glass" aria-labelledby="h-sotr">' +
+    '<div class="plate-h"><div><h3 id="h-sotr">' + t('sotrH') + '</h3><div class="sub">' + fill(t('sotrS'), { p: mesPeriod(S.period.s, S.period.po) }) + '</div></div></div>' +
+    '<div class="facts">' +
+      '<div class="fact"><div class="fv">' + k100(it.oborot_s_moms) + '<small> kr</small></div><div class="fl">' + F.oborot + '</div></div>' +
+      '<div class="fact"><div class="fv">' + k100(it.oplata) + '<small> kr</small></div><div class="fl">' + F.oplata + '</div></div>' +
+      '<div class="fact"><div class="fv money">' + k100(it.vklad) + '<small> kr</small></div><div class="fl">' + F.vklad + '</div></div>' +
+      '<div class="fact"><div class="fv">' + k100(it.nalogi_iz_zp) + '<small> kr</small></div><div class="fl">' + F.nalogi + '</div></div>' +
+      '<div class="fact"><div class="fv">' + k100(it.moms_v_chekah) + '<small> kr</small></div><div class="fl">' + F.moms + '</div></div>' +
+    '</div>' +
+    '<div class="tablewrap ras" style="margin-top:18px"><table><thead><tr><th class="l">' + C.imya + '</th><th class="l">' + C.usl + '</th><th>' + C.dni + '</th><th>' + C.viz + '</th><th>' + C.chas + '</th><th>' + C.oborot + '</th><th>' + C.oplata + '</th><th>' + C.nalogi + '</th><th>' + C.ferie + '</th><th>' + C.vklad + '</th><th>' + C.den + '</th><th>' + C.vchas + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (nm ? '<p class="note">' + esc(nm) + '</p>' : '') +
+    (S.est_vremya ? '' : '<p class="note">' + t('noTime') + '</p>') +
+    (sv.bank ? '<p class="note">' + fill(t('sotrSverka'), { m: k100(sv.model), b: k100(sv.bank), p: mesPeriod(sv.bank_okno.s, sv.bank_okno.po) }) + '</p>' : '') +
+    '<p class="note">' + t('sotrNotes') + '</p>' +
+  '</article>';
+}
+function masterDetail(i) {
+  var m = D.sotrudniki.mastera[i], C = t('mC');
+  var rows = m.po_mesyacam.filter(function (x) { return x.dni || x.oplata || x.arenda; }).map(function (x) {
+    var p = x.m.split('-');
+    return '<tr><td class="l">' + MES[LANG][+p[1] - 1] + ' ' + p[0] + '</td><td>' + x.dni + '</td><td>' + dec(x.chasov, 1) + '</td><td>' + n0(x.oborot) + '</td><td>' + n0(x.oplata) + '</td><td class="' + (x.vklad < 0 ? 'neg' : '') + '">' + n0(x.vklad) + '</td></tr>';
+  }).join('');
+  var mx = Math.max.apply(null, m.dni_nedeli.concat([1]));
+  var week = m.dni_nedeli.map(function (n, j) { return '<div class="wd"><span>' + t('wd')[j] + '</span><span class="t"><i style="width:' + Math.round(n / mx * 100) + '%"></i></span><b>' + n + '</b></div>'; }).join('');
+  return '<p class="muted" style="margin-top:12px">' + esc(uslText(m)) + '</p>' +
+    '<div class="tablewrap"><table><thead><tr><th class="l">' + C.m + '</th><th>' + C.dni + '</th><th>' + C.chas + '</th><th>' + C.oborot + '</th><th>' + C.oplata + '</th><th>' + C.vklad + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<h3>' + t('mWeek') + '</h3><div class="week">' + week + '</div>' +
+    (m.nachalo ? '<p class="note">' + fill(t('mTime'), { a: m.nachalo, b: m.konec, n: m.dney_so_vremenem }) + '</p>' : '');
+}
+
+// ── календарь оказанных услуг ─────────────────────────────────────────────────
+function kalMonths() {
+  var ks = Object.keys(D.sotrudniki.kalendar).sort(), out = [];
+  ks.forEach(function (d) { var m = d.slice(0, 7); if (out.indexOf(m) < 0) out.push(m); });
+  return out;
+}
+function kalDayData(d) {
+  var day = D.sotrudniki.kalendar[d] || {}, u = 0, o = 0, a = null, b = null;
+  Object.keys(day).forEach(function (n) {
+    if (KAL_MASTER && n !== KAL_MASTER) return;
+    var x = day[n]; u += x[0]; o += x[1];
+    if (x[2] && (!a || x[2] < a)) a = x[2];
+    if (x[3] && (!b || x[3] > b)) b = x[3];
+  });
+  return { u: u, o: o, a: a, b: b };
+}
+function kalGrid() {
+  var ms = kalMonths(); if (!ms.length) return '';
+  if (KAL_M === null || ms.indexOf(KAL_M) < 0) { var cur = D.dannye_na.slice(0, 7); KAL_M = ms.indexOf(cur) >= 0 ? cur : ms[ms.length - 1]; }
+  var p = KAL_M.split('-'), y = +p[0], mo = +p[1], first = new Date(y, mo - 1, 1), dim = new Date(y, mo, 0).getDate();
+  var lead = (first.getDay() + 6) % 7, cells = '', tu = 0, to = 0, td = 0, mx = 1, d;
+  for (d = 1; d <= dim; d++) { var z = kalDayData(KAL_M + '-' + ('0' + d).slice(-2)); if (z.o > mx) mx = z.o; }
+  for (d = 0; d < lead; d++) cells += '<div class="kd empty"></div>';
+  for (d = 1; d <= dim; d++) {
+    var iso = KAL_M + '-' + ('0' + d).slice(-2), x = kalDayData(iso), lvl = x.o ? Math.max(0.12, x.o / mx) : 0;
+    tu += x.u; to += x.o; td += x.u ? 1 : 0;
+    cells += '<button type="button" class="kd' + (x.u ? '' : ' nil') + (iso > D.dannye_na ? ' fut' : '') + '" data-d="' + iso + '" style="--lvl:' + lvl.toFixed(2) + '">' +
+      '<span class="dn">' + d + '</span>' + (x.u ? '<span class="du">' + x.u + ' ' + t('kalU') + '</span><span class="do">' + dec(x.o / 1000, 1) + 'k</span>' + (x.a ? '<span class="dt">' + x.a + '–' + x.b + '</span>' : '') : '') + '</button>';
+  }
+  return '<div class="kalwd">' + t('wd').map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="kal">' + cells + '</div>' +
+    '<p class="note">' + fill(t('kalTot'), { u: n0(tu), o: k100(to), d: td }) + '</p><div id="kal-day"></div>';
+}
+function kalPlate() {
+  var ms = kalMonths(); if (!ms.length) return '';
+  var names = D.sotrudniki.mastera.map(function (m) { return m.imya; });
+  return '<article class="glass" aria-labelledby="h-kal" style="margin-top:var(--gap)">' +
+    '<div class="plate-h"><div><h3 id="h-kal">' + t('kalH') + '</h3><div class="sub">' + t('kalS') + '</div></div></div>' +
+    '<div class="filters"><div class="seg"><button type="button" id="kal-prev" aria-label="←">←</button><button type="button" id="kal-mes" aria-pressed="true"></button><button type="button" id="kal-next" aria-label="→">→</button></div>' +
+    '<select id="kal-master" class="search" aria-label="' + t('kalAll') + '"><option value="">' + t('kalAll') + '</option>' + names.map(function (n) { return '<option value="' + esc(n) + '"' + (n === KAL_MASTER ? ' selected' : '') + '>' + esc(mName(n)) + '</option>'; }).join('') + '</select></div>' +
+    '<div id="kal-grid">' + kalGrid() + '</div></article>';
+}
+function kalRefresh() {
+  document.getElementById('kal-grid').innerHTML = kalGrid();
+  var p = KAL_M.split('-'); document.getElementById('kal-mes').textContent = MES[LANG][+p[1] - 1] + ' ' + p[0];
+  [].forEach.call(document.querySelectorAll('.kd[data-d]'), function (b) {
+    b.addEventListener('click', function () {
+      var d = b.getAttribute('data-d'), day = D.sotrudniki.kalendar[d] || {}, names = Object.keys(day).filter(function (n) { return !KAL_MASTER || n === KAL_MASTER; });
+      var x = kalDayData(d);
+      document.getElementById('kal-day').innerHTML = '<div class="callout"><p><b>' + fill(t('kalDay'), { d: dd(d), u: x.u, o: n0(x.o) }) + '</b></p>' +
+        (names.length ? names.sort(function (a, c) { return day[c][1] - day[a][1]; }).map(function (n) { var z = day[n]; return '<p>' + esc(mName(n)) + ': ' + z[0] + ' ' + t('kalU') + ', ' + n0(z[1]) + ' kr' + (z[2] ? ' · ' + z[2] + '–' + z[3] : '') + '</p>'; }).join('') : '<p>' + t('kalNone') + '</p>') + '</div>';
+    });
+  });
+}
+function bindSotr() {
+  if (!D.sotrudniki) return;
+  [].forEach.call(document.querySelectorAll('tr.click[data-m]'), function (r) {
+    var go = function () { openSheet('m:' + r.getAttribute('data-m'), r); };
+    r.addEventListener('click', go);
+    r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  var ms = kalMonths();
+  document.getElementById('kal-prev').addEventListener('click', function () { var i = ms.indexOf(KAL_M); if (i > 0) { KAL_M = ms[i - 1]; kalRefresh(); } });
+  document.getElementById('kal-next').addEventListener('click', function () { var i = ms.indexOf(KAL_M); if (i < ms.length - 1) { KAL_M = ms[i + 1]; kalRefresh(); } });
+  document.getElementById('kal-master').addEventListener('change', function (e) { KAL_MASTER = e.target.value; kalRefresh(); });
+  kalRefresh();
+}
+
+// ── детали в листе ────────────────────────────────────────────────────────────
+var sheet = document.getElementById('sheet'), lastBtn = null;
+document.getElementById('sheet-x').addEventListener('click', function () { sheet.close(); });
+sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener('close', function () { if (lastBtn) lastBtn.focus(); });
+
+function openSheet(id, btn) {
+  lastBtn = btn;
+  var mi = id.indexOf('m:') === 0 ? +id.slice(2) : null;
+  var h = mi !== null ? fill(t('mDet'), { n: mName(D.sotrudniki.mastera[mi].imya) }) : { money: t('profitT'), tax: t('taxDet'), call: t('callDet') }[id];
+  document.getElementById('sheet-h').textContent = h;
+  document.getElementById('sheet-b').innerHTML = mi !== null ? masterDetail(mi) : id === 'money' ? moneyDetail() : id === 'tax' ? taxDetail() : callDetail();
+  if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+  document.getElementById('sheet-b').scrollTop = 0;
+}
+
+function moneyDetail() {
+  var f = D.finansy, be = f.bezubytochnost, L = t('line');
+  var row = function (label, y, m, share, bench, cls, title) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="l">' + (title ? '<span class="model" title="' + esc(title) + '">' + label + '</span>' : label) + '</td>' +
+      '<td class="' + (y < 0 ? 'neg' : '') + '">' + n0(y) + '</td><td class="' + (m < 0 ? 'neg' : '') + '">' + n0(m) + '</td><td>' + share + '</td><td>' + bench + '</td></tr>';
+  };
+  var shareOf = function (x) { return pct(Math.abs(x) / f.vyruchka_bez_moms, 1); };
+  var signed = function (x) { return pct(x / f.vyruchka_bez_moms, 1).replace('-', '−'); };
+  var B = f.istochnik === 'bank', LB = t('lineB');
+  var lbl = function (s) { return esc((B && LB[s.id]) || L[s.id] || s.nazvanie || s.id); };
+  var body = row(t(B ? 'revInB' : 'revIn'), k100v(f.vyruchka_s_moms), k100v(f.vyruchka_s_moms / 12), pct(f.vyruchka_s_moms / f.vyruchka_bez_moms), '—') +
+    row(B ? t('momsB') : '− Moms 25 %', -k100v(f.moms), -k100v(f.moms / 12), shareOf(f.moms), t('rateDK')) +
+    row(t(B ? 'revExB' : 'revEx'), k100v(f.vyruchka_bez_moms), k100v(f.vyruchka_bez_moms / 12), '100,0 %', '—', 'sum');
+  f.stroki.filter(function (s) { return !s.nizhe_ebitda; }).forEach(function (s) {
+    body += row((s.god < 0 ? '+ ' : '− ') + lbl(s), -k100v(s.god), -k100v(s.mes), shareOf(s.god), esc(s.benchmark), '', s.status !== 'факт' ? t('model') + ': ' + s.istochnik : '');
+  });
+  if (!B) body += row(t('ebitda'), k100v(f.ebitda), k100v(f.ebitda / 12), signed(f.ebitda), '10–18 %', 'sum');
+  f.stroki.filter(function (s) { return s.nizhe_ebitda; }).forEach(function (s) {
+    body += row('− ' + esc(L[s.id] || s.nazvanie || s.id), -k100v(s.god), -k100v(s.mes), shareOf(s.god), esc(s.benchmark), '', s.status !== 'факт' ? t('model') + ': ' + s.istochnik : '');
+  });
+  body += row(t(B ? 'pbtB' : 'pbt'), k100v(f.do_naloga), k100v(f.do_naloga / 12), signed(f.do_naloga), '8–15 %', 'sum');
+  body += row(t(B ? 'sskatB' : 'sskat'), -k100v(f.nalog), -k100v(f.nalog / 12), shareOf(f.nalog), '22 %');
+  body += row(t(B ? 'netB' : 'net'), k100v(f.chistaya), k100v(f.chistaya / 12), signed(f.chistaya), '8–15 %', 'sum');
+
+  var sc = f.scenarii.map(function (s) {
+    var name, basis;
+    if (s.id === 'seychas') { name = t('sc').seychas; basis = fill(t('scBasis').seychas, { n: k100(f.chistaya) }); }
+    else if (s.id === 'roznica') { name = fill(t('sc').roznica, { p: pct(s.dolya_vyruchki, 0) }); basis = t('scBasis').roznica; }
+    else if (s.id === 'arenda') { name = fill(t('sc').arenda, { a: n0(f.stroki.filter(function (x) { return x.id === 'arenda'; })[0].mes), b: n0(s.novaya_v_mesyac) }); basis = t('scBasis').arenda; }
+    else if (s.id === 'vizity') { name = fill(t('sc').vizity, { p: pct(s.prirost, 0) }); basis = t('scBasis').vizity; }
+    else if (s.id === 'perezapis') { name = fill(t('sc').perezapis, { a: s.interval_seychas, b: s.interval_cel }); basis = fill(t('scBasis').perezapis, { n: s.plus_vizitov }); }
+    else return '';
+    return '<tr' + (s.id === 'seychas' ? ' class="sum"' : '') + '><td class="l">' + esc(name) + '</td><td>' + k100(s.pribyl) + '</td><td class="l w">' + esc(basis) + '</td></tr>';
+  }).join('');
+
+  var zp = f.stroki.filter(function (x) { return x.id === 'zarplaty'; })[0];
+  var srcRows = f.stroki.map(function (s) {
+    return '<tr><td class="l">' + lbl(s) + '</td><td class="l">' + (s.status === 'факт' ? '<span class="st ok">' + t('fact') + '</span>' : '<span class="st warn">' + t('model') + '</span>') + '</td><td class="l w">' + esc(s.istochnik) + '</td></tr>';
+  }).join('');
+
+  return (B && D.bank.svobodnye ? svobTable() : '') + '<h3>' + (B ? fill(t('repB'), { p: mesPeriod(f.okno.s, f.okno.po) }) : t('rep12')) + '</h3><div class="tablewrap"><table><thead><tr><th class="l">' + t('cLine') + '</th><th>' + t('cYear') + '</th><th>' + t('cMonth') + '</th><th>' + t('cShare') + '</th><th>' + t('cBench') + '</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    (zp && zp.status !== 'факт' ? '<div class="callout"><p><b>' + t('fotH') + '</b> ' + fill(t('fotP'), { p: pct(f.zarplaty_dolya, 0) }) + '</p></div>' : '') +
+    (B ? '<div class="callout"><p><b>' + t('staffCallH') + '</b> ' + fill(t('staffCallP'), { s: dec(f.sotrudnikam_so_100, 1), p: pct(f.zarplaty_dolya, 0), t: k100(be.tochka_mes), c: k100(be.seychas_mes) }) + '</p></div>' : '') +
+    '<h3>' + t('beH') + '</h3><p>' + fill(t(be.zapas_mes < 0 ? 'beN' : 'beP'), { f: k100(be.postoyannye), v: dec(be.vklad * 100, 1), y: n0(Math.round(be.tochka_god / 1000) * 1000), m: k100(be.tochka_mes), c: k100(be.seychas_mes), r: k100(Math.abs(be.zapas_mes)), n: Math.abs(be.zapas_vizitov) }) + '</p>' +
+    '<h3>' + t('scH') + '</h3><div class="tablewrap"><table><thead><tr><th class="l">' + t('scA') + '</th><th>' + t('scP') + '</th><th class="l">' + t('scB') + '</th></tr></thead><tbody>' + sc + '</tbody></table></div>' +
+    '<p class="note">' + t('scNote') + '</p>' +
+    '<h3>' + t('srcH') + '</h3><div class="tablewrap"><table><tbody>' + srcRows + '</tbody></table></div>' +
+    '<h3>' + t('asH') + '</h3><ul class="assum">' + t(B ? 'notesB' : 'as').map(function (a) { return '<li><b>' + a[0] + '</b> ' + a[1] + '</li>'; }).join('') + '</ul>';
+}
+
+function svobTable() {
+  var sv = D.bank.svobodnye, SR = t('svobRows'), d = sv.data.split('-'), tm = +d[1], pm = tm === 1 ? 12 : tm - 1;
+  var rows = '<tr><td class="l">' + SR.saldo + '</td><td>' + n0(sv.saldo) + '</td></tr>' + sv.punkty.map(function (x) {
+    var lab = fill(SR[x.id] || x.id, { n: x.pol, y: x.god, m: (LANG === 'da' ? ['januar', 'juli'] : ['января', 'июля'])[x.pol === 1 ? 0 : 1], pm: MES[LANG][pm - 1], tm: MES[LANG][tm - 1] });
+    return '<tr><td class="l">' + esc(lab) + '</td><td class="neg">−' + n0(x.summa) + '</td></tr>';
+  }).join('') + '<tr class="sum"><td class="l">' + SR.itog + '</td><td class="' + (sv.svobodnye < 0 ? 'neg' : '') + '">' + n0(sv.svobodnye) + '</td></tr>';
+  return '<h3>' + fill(t('svobT'), { d: dd(sv.data) }) + '</h3><div class="tablewrap"><table><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="note">' + fill(t('svobNote'), { p: dec(sv.dolya_moms * 100, 1) }) + '</p>';
+}
+function taxDetail() {
+  var n = D.nalogi, f = D.finansy, TX = t('tx');
+  var yr = n.god.map(function (x) {
+    var r = TX[x.id];
+    var base = fill(r[1], { o: k100(x.ishodyashchiy || 0), i: k100(x.vhodyashchiy || 0), b: k100(x.baza || 0) });
+    return '<tr><td class="l"><b>' + r[0] + '</b></td><td class="l w">' + esc(base) + '</td><td>' + (x.obyazatelstvo ? '(' + k100(x.summa) + ')' : k100(x.summa)) + '</td><td class="l w">' + r[2] + '</td><td class="l w">' + r[3] + '</td></tr>';
+  }).join('') + '<tr class="sum"><td class="l">' + t('tTotal') + '</td><td></td><td>' + k100(n.vsego) + '</td><td class="l w" colspan="2">' + fill(t('tOwn'), { n: k100(n.svoi) }) + '</td></tr>';
+  var CN = t('calN');
+  var cal = n.kalendar.map(function (k) {
+    var past = days(k.data) < 0;
+    var note = k.id === 'moms' ? (k.prognoz ? CN.momsF : CN.moms) : k.id === 'a_skat' ? (k.sdvig ? CN.a_skatS : CN.a_skat) : CN.aconto;
+    return '<tr' + (past ? ' style="opacity:.55"' : '') + '><td class="l num">' + dd(k.data) + (past ? ' · ' + t('calPast') : '') + '</td><td class="l">' + esc(calName(k)) + '</td><td>' + (k.prognoz ? '≈' : '') + n0(k.summa) + '</td><td class="l w">' + note + '</td></tr>';
+  }).join('');
+  var A = t('acc');
+  var acc = n.na_schetu.map(function (x) {
+    var label;
+    if (x.id === 'moms') {
+      var srok = n.kalendar.filter(function (k) { return k.id === 'moms' && k.god === x.god && k.pol === x.pol; })[0];
+      label = x.polnoe ? fill(A.momsFull, { n: x.pol, y: x.god, d: srok ? dd(srok.data) : '' }) : fill(A.momsPart, { m: (LANG === 'da' ? ['januar', 'juli'] : ['января', 'июля'])[x.pol === 1 ? 0 : 1] });
+    } else if (x.id === 'a_skat') label = fill(x.nakopleno ? A.a_skatN : A.a_skat, { m: MES[LANG][x.mes - 1] });
+    else label = fill(A.aconto, { d: dd(x.data) });
+    return '<tr><td class="l">' + esc(label) + '</td><td>' + n0(x.summa) + '</td></tr>';
+  }).join('') + '<tr class="sum"><td class="l">' + t('accTot') + '</td><td>≈' + n0(n.na_schetu_itogo) + '</td></tr>';
+  return '<h3>' + t('yearH') + '</h3><div class="tablewrap"><table><thead><tr><th class="l">' + t('tTax') + '</th><th class="l">' + t('tBase') + '</th><th>' + t('tSum') + '</th><th class="l">' + t('tFreq') + '</th><th class="l">' + t('tWhose') + '</th></tr></thead><tbody>' + yr + '</tbody></table></div>' +
+    '<p class="note">' + t('tNoFerie') + '</p>' +
+    '<div class="callout"><p><b>' + t('momsH') + '</b> ' + fill(t('momsP'), { c: n0(f.chek), m: n0(Math.round(f.chek * 0.2)) }) + '</p></div>' +
+    '<h3>' + t('calH') + '</h3><div class="tablewrap"><table><thead><tr><th class="l">' + t('cDate') + '</th><th class="l">' + t('cPay') + '</th><th>' + t('cSum') + '</th><th class="l">' + t('cNote') + '</th></tr></thead><tbody>' + cal + '</tbody></table></div>' +
+    '<p class="note">' + t('holidays') + '</p>' +
+    (D.bank && D.bank.svobodnye ? svobTable() :
+    '<h3>' + fill(t('accH'), { d: dd(D.dannye_na) }) + '</h3><div class="tablewrap"><table><tbody>' + acc + '</tbody></table></div>') +
+    '<p class="note">' + t('accP') + '</p>' +
+    '<h3>' + t('doH') + '</h3>' + t('doP').map(function (p) { return '<p>' + p + '</p>'; }).join('') +
+    '<p class="note">' + t('taxLaw') + '</p>';
+}
+
+function callDetail() {
+  var r = D.razbudit, s = r.segmenty, avg = r.vsego ? r.potencial / r.vsego : 0;
+  var a = Math.round(r.vsego * r.otklik[0]), b = Math.round(r.vsego * r.otklik[1]);
+  return '<p style="margin-top:14px">' + fill(t('callIntro'), { n: chel(r.vsego), v: raz(r.min_vizitov), d: r.ot_dney, s: s.S, p: s.P, u: s.U }) + '</p>' +
+    t('call').map(function (c) { return '<div class="callout"><p><b>' + c[0] + '</b> ' + c[1] + '</p></div>'; }).join('') +
+    '<div class="callout"><p><b>' + t('noSmsH') + '</b> ' + fill(t('noSmsP'), { n: chel(r.vsego - r.sms_da) }) + '</p></div>' +
+    '<div class="callout"><p><b>' + t('respH') + '</b> ' + fill(t('respP'), { n: r.vsego, a: a, b: chel(b), x: k100(a * avg), y: k100(b * avg) }) + '</p></div>' +
+    '<div class="callout"><p><b>' + t('whyH') + '</b> ' + t('whyP') + '</p></div>' +
+    '<p class="note">' + t('csv') + '</p>';
+}
+
+try { var th = localStorage.getItem('salon-theme'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) {}
+load();
+})();
+</script>
+</body>
+</html>
